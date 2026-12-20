@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>HKDSE Organic Chemistry 3D Explorer — Final Continuous-Motion Edition</title>
+<style>
+:root{--bg:#0f172a;--panel:rgba(15,23,42,0.95);--card:#1e293b;--hover:#334155;--border:#334155;--accent:#38bdf8;--green:#22c55e;--amber:#f59e0b;--text:#f8fafc;--muted:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);overflow:hidden;width:100vw;height:100vh;display:flex;flex-direction:column}
+header{height:50px;background:#020617;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 14px;z-index:20;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:8px}
+.badge{background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;font-weight:700;font-size:11px;padding:3px 7px;border-radius:5px}
+.brand h1{font-size:14px;font-weight:600}
+.mode-sw{display:flex;background:#0f172a;border:1px solid var(--border);border-radius:8px;padding:3px;gap:4px}
+.m-btn{background:transparent;color:var(--muted);border:none;padding:5px 12px;border-radius:6px;font-size:12.5px;font-weight:600;cursor:pointer}
+.m-btn.act-b{background:#0284c7;color:#fff}
+.m-btn.act-r{background:#16a34a;color:#fff}
+.hdr-c{display:flex;align-items:center;gap:6px}
+.btn{background:var(--card);color:var(--text);border:1px solid var(--border);padding:5px 10px;border-radius:6px;font-size:11.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.btn:hover{background:var(--hover)}
+.btn.active{background:rgba(56,189,248,0.18);border-color:var(--accent);color:var(--accent)}
+.btn-pri{background:#0284c7;border-color:#0284c7;color:#fff}
+.btn-rep{background:rgba(245,158,11,0.16);border-color:rgba(245,158,11,0.5);color:#fcd34d}
+.btn-dan{background:rgba(244,63,94,0.15);border-color:rgba(244,63,94,0.4);color:#fda4af}
+.ws{flex:1;display:flex;position:relative;overflow:hidden}
+.side-l{width:314px;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;padding:12px;gap:12px;z-index:10;flex-shrink:0}
+.side-r{width:292px;background:var(--panel);border-left:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;padding:12px;gap:12px;z-index:10;flex-shrink:0}
+.sec-t{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.t-btn{background:var(--card);border:1.5px solid var(--border);border-radius:7px;padding:7px 8px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.t-btn:hover{background:var(--hover)}
+.t-btn.sel{background:rgba(56,189,248,0.16);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.t-f{font-size:12.5px;font-weight:700;color:var(--text);font-family:monospace}
+.t-n{font-size:10px;color:var(--muted)}
+.sub-box{background:rgba(30,41,59,0.8);border:1px dashed #475569;border-radius:7px;padding:8px;margin-top:6px;display:none}
+.sub-box.vis{display:block}
+.r-btns{display:flex;gap:5px;margin-top:5px}
+.r-btn{flex:1;padding:4px;font-size:11px;background:#0f172a;color:#cbd5e1;border:1px solid var(--border);border-radius:5px;cursor:pointer;font-weight:600}
+.r-btn.active{background:var(--accent);color:#020617;border-color:var(--accent)}
+.rxn-blk{background:rgba(15,23,42,0.6);border:1px solid var(--border);border-radius:9px;padding:8px;margin-bottom:8px}
+.rxn-hdr{font-size:11.5px;font-weight:700;color:#7dd3fc;margin-bottom:6px;display:flex;justify-content:space-between;border-bottom:1px solid rgba(51,65,85,0.7);padding-bottom:4px}
+.rxn-list{display:flex;flex-direction:column;gap:5px}
+.rxn-btn{background:var(--card);border:1.5px solid var(--border);border-radius:7px;padding:7px 9px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.rxn-btn:hover{background:var(--hover);border-color:var(--green)}
+.rxn-btn.active{background:rgba(34,197,94,0.16);border-color:var(--green)}
+.rxn-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.rxn-pill{font-family:monospace;font-size:11.5px;font-weight:700;color:#fff}
+.tag-3d{font-size:9px;font-weight:700;padding:1px 5px;border-radius:4px;background:rgba(34,197,94,0.22);color:#4ade80;border:1px solid rgba(34,197,94,0.45)}
+.tag-tp{font-size:9px;font-weight:700;padding:1px 5px;border-radius:4px;background:rgba(56,189,248,0.18);color:#7dd3fc;text-transform:uppercase}
+.strip{display:flex;align-items:center;gap:4px;background:#020617;padding:6px 7px;border-radius:7px;border:1px solid var(--border);margin-bottom:8px;font-size:11px;color:#cbd5e1}
+.mpill{padding:3px 6px;border-radius:4px;border:1px solid var(--border);background:var(--card);color:#cbd5e1;cursor:pointer;font-size:10.5px;font-weight:600}
+.mpill.active{background:var(--green);color:#020617;border-color:var(--green)}
+.vp{flex:1;position:relative;background:radial-gradient(circle at center,#334155 0%,#1e293b 65%,#0f172a 100%);overflow:hidden}
+#canvas-container{width:100%;height:100%}
+.banner{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:rgba(2,6,23,0.88);border:1px solid #475569;padding:6px 14px;border-radius:999px;font-size:12px;color:#e2e8f0;pointer-events:none;display:flex;align-items:center;gap:7px;white-space:nowrap;z-index:15}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.fx-badge{position:absolute;top:48px;left:50%;transform:translateX(-50%);color:#fff;font-weight:700;font-size:12px;padding:5px 15px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.55);box-shadow:0 5px 18px rgba(0,0,0,0.45);pointer-events:none;display:none;z-index:17;white-space:nowrap}
+.ecard{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);width:min(685px,95%);background:rgba(2,6,23,0.95);border:1.5px solid var(--green);border-radius:11px;padding:10px 14px;box-shadow:0 10px 28px rgba(0,0,0,0.6);display:none;z-index:18}
+.ecard.vis{display:block}
+.ehdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;padding-bottom:4px;border-bottom:1px solid #334155}
+.etitle{font-size:13.5px;font-weight:700;color:#4ade80}
+.egrid{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;font-size:11px}
+.elbl{font-size:9.5px;text-transform:uppercase;color:var(--muted)}
+.eval{color:#f8fafc;font-weight:600;line-height:1.25}
+.eeq{margin-top:5px;padding:5px 8px;background:rgba(30,41,59,0.85);border-radius:5px;border-left:3px solid var(--accent);font-family:monospace;font-size:11.5px;color:#bae6fd}
+.pbox{margin-top:7px;background:rgba(15,23,42,0.92);border:1px solid #334155;border-radius:8px;padding:7px 9px;display:flex;flex-direction:column;gap:5px}
+.srow{display:flex;justify-content:space-between;font-size:11.5px;color:#fde68a;font-weight:600}
+.slider{width:100%;accent-color:var(--green);cursor:pointer;height:6px}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.sbtn{background:#1e293b;border:1px solid #475569;color:#cbd5e1;padding:3px 7px;border-radius:5px;font-size:10.5px;font-weight:600;cursor:pointer}
+.sbtn.active{background:var(--accent);color:#020617;border-color:var(--accent)}
+.btn-go{background:#16a34a;border:1px solid var(--green);color:#fff;font-weight:700;padding:5px 11px;border-radius:6px;font-size:11.5px;cursor:pointer}
+.toast{position:absolute;top:86px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,0.96);border:1px solid var(--amber);color:#fde68a;padding:6px 14px;border-radius:7px;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:30}
+.toast.show{opacity:1}
+.legend{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);background:rgba(2,6,23,0.84);border:1px solid #475569;border-radius:999px;padding:4px 13px;display:flex;gap:10px;font-size:11px;color:#e2e8f0;white-space:nowrap}
+.adot{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,0.35);vertical-align:middle;margin-right:3px}
+.icard{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:10px;display:flex;flex-direction:column;gap:7px}
+.ival{font-size:14.5px;font-weight:700;color:#fff}
+.ival.fm{font-family:monospace;color:var(--accent);font-size:13.5px}
+.cmeter{display:flex;gap:4px;margin-top:3px}
+.cpip{flex:1;height:6px;border-radius:3px;background:#0f172a;border:1px solid #334155}
+.cpip.fill{background:var(--green);border-color:#16a34a}
+.cpip.max{background:var(--amber);border-color:#d97706}
+.ftags{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.ftag{background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.45);color:#7dd3fc;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:999px}
+.pbtn{background:var(--card);border:1px solid var(--border);color:#e2e8f0;padding:6px 8px;border-radius:6px;font-size:11.5px;text-align:left;cursor:pointer}
+.pbtn:hover{background:var(--hover);border-color:var(--accent)}
+.psub{display:block;font-size:9.5px;color:var(--muted)}
+.hbox{background:rgba(15,23,42,0.65);border:1px solid var(--border);border-radius:7px;padding:7px 9px;font-size:11px;color:#cbd5e1;display:flex;flex-direction:column;gap:4px}
+.albl{position:absolute;pointer-events:none;font-weight:700;font-size:11.5px;transform:translate(-50%,-50%);font-family:Arial,sans-serif;white-space:nowrap}
+#labels-container{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="badge">HKDSE CHEM</span>
+    <h1>3D Organic Reaction Explorer <span style="color:#4ade80;font-size:12px;">— Final Smooth Continuous-Motion Edition</span></h1>
+  </div>
+  <div class="mode-sw">
+    <button class="m-btn act-b" id="tab-build" onclick="setAppMode('build')">1. Build Molecule</button>
+    <button class="m-btn" id="tab-react" onclick="setAppMode('react')">2. Available Reactions (<span id="rxn-cnt">2</span>)</button>
+  </div>
+  <div class="hdr-c">
+    <button class="btn btn-rep" id="btn-replay-last" onclick="replayLast()" style="display:none;">↺ Replay Last</button>
+    <button class="btn" id="btn-undo" onclick="undoMol()" style="display:none;">↶ Undo</button>
+    <button class="btn active" id="btn-labels" onclick="toggleLabels()">Labels: ON</button>
+    <button class="btn btn-pri" onclick="resetView()">2D Textbook View (90°)</button>
+    <button class="btn btn-dan" onclick="loadPreset('methane')">Reset CH₄</button>
+  </div>
+</header>
+
+<div class="ws">
+  <aside class="side-l">
+    <div id="panel-build">
+      <div style="margin-bottom:10px;">
+        <div class="sec-t"><span>1. Straight Carbon Chain (C1–C8)</span></div>
+        <div class="grid2" id="chain-grid"></div>
+      </div>
+      <div>
+        <div class="sec-t"><span>2. Functional Groups (Click H or C)</span></div>
+        <div class="grid2" id="fg-grid"></div>
+        <div class="sub-box" id="r-box">
+          <span style="font-size:10.5px;color:#cbd5e1;">Select R' Chain Length (Total C ≤ 8):</span>
+          <div class="r-btns">
+            <button class="r-btn active" onclick="setRPrime(1,this)">–CH₃ (C1)</button>
+            <button class="r-btn" onclick="setRPrime(2,this)">–C₂H₅ (C2)</button>
+            <button class="r-btn" onclick="setRPrime(3,this)">–C₃H₇ (C3)</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn-go" style="width:100%;margin-top:11px;padding:8px;" onclick="setAppMode('react')">Scan Functional Groups &amp; Reactions →</button>
+    </div>
+
+    <div id="panel-react" style="display:none;">
+      <div class="sec-t"><span>Reagent Options (X &amp; R'OH)</span></div>
+      <div class="strip">
+        <span><b>X</b>:</span>
+        <button class="mpill active" id="hal-cl" onclick="setHal('Cl')">Cl</button>
+        <button class="mpill" id="hal-br" onclick="setHal('Br')">Br</button>
+        <span style="margin-left:auto;"><b>R'OH</b>:</span>
+        <button class="mpill active" id="roh-1" onclick="setROH(1)">CH₃OH</button>
+        <button class="mpill" id="roh-2" onclick="setROH(2)">C₂H₅OH</button>
+      </div>
+      <div class="sec-t"><span>Detected HKDSE Reactions</span><span style="color:#4ade80;">🎬 Smooth 3D</span></div>
+      <div id="rxn-container"></div>
+    </div>
+  </aside>
+
+  <main class="vp">
+    <div id="canvas-container"></div>
+    <div id="labels-container"></div>
+    <div class="banner"><span class="dot"></span><span id="inst-txt">Click a left/right terminal H or C atom to add Carbon.</span></div>
+    <div class="fx-badge" id="fx-badge"></div>
+    <div class="toast" id="toast"></div>
+
+    <div class="ecard" id="ecard">
+      <div class="ehdr">
+        <span class="etitle" id="e-title"></span>
+        <button class="btn" style="padding:2px 7px;font-size:11px;" onclick="cancelCard()">✕ Close</button>
+      </div>
+      <div class="egrid">
+        <div><div class="elbl">Reagent(s)</div><div class="eval" id="e-reag"></div></div>
+        <div><div class="elbl">Conditions (HKDSE)</div><div class="eval" id="e-cond"></div></div>
+        <div><div class="elbl">Product(s) &amp; By-product</div><div class="eval" id="e-prod"></div></div>
+        <div><div class="elbl">Exam Observation / Note</div><div class="eval" id="e-obs"></div></div>
+      </div>
+      <div class="eeq" id="e-eq"></div>
+      <div class="pbox">
+        <div class="srow"><span id="st-txt"></span><span id="pct-txt" style="color:#94a3b8;font-family:monospace;">0%</span></div>
+        <input type="range" min="0" max="1000" value="0" class="slider" id="slider" oninput="onScrub(this.value)">
+        <div class="crow">
+          <div style="display:flex;gap:5px;">
+            <button class="btn" id="btn-pp" onclick="togglePP()">⏸ Pause</button>
+            <button class="btn" onclick="restartAnim()">↺ Replay</button>
+          </div>
+          <div style="display:flex;gap:4px;align-items:center;">
+            <button class="sbtn" id="spd-05" onclick="setSpd(0.5)">0.5x Slow</button>
+            <button class="sbtn active" id="spd-10" onclick="setSpd(1)">1.0x</button>
+            <button class="sbtn" id="spd-15" onclick="setSpd(1.5)">1.5x</button>
+          </div>
+          <button class="btn-go" onclick="commitNow()">✓ Apply Product →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><i class="adot" style="background:#111"></i>C</span>
+      <span><i class="adot" style="background:#f8fafc"></i>H</span>
+      <span><i class="adot" style="background:#ef4444"></i>O</span>
+      <span><i class="adot" style="background:#3b82f6"></i>N</span>
+      <span><i class="adot" style="background:#22c55e"></i>Cl</span>
+      <span><i class="adot" style="background:#b45309"></i>Br</span>
+      <span><i class="adot" style="background:#a855f7"></i>Na⁺</span>
+    </div>
+  </main>
+
+  <aside class="side-r">
+    <div>
+      <div class="sec-t"><span>Current Molecule Inspector</span></div>
+      <div class="icard">
+        <div><div class="elbl">IUPAC Name</div><div class="ival" id="m-name"></div></div>
+        <div><div class="elbl">Condensed Formula</div><div class="ival fm" id="m-cond"></div></div>
+        <div><div class="elbl">Molecular Formula</div><div class="ival fm" id="m-form"></div></div>
+        <div>
+          <div style="display:flex;justify-content:space-between;"><span class="elbl">Total Carbons (Max 8)</span><span style="font-size:11px;font-weight:700;" id="c-cnt"></span></div>
+          <div class="cmeter" id="c-meter"></div>
+        </div>
+        <div><div class="elbl">Homologous Series</div><div class="ftags" id="fg-tags"></div></div>
+      </div>
+    </div>
+    <div id="hist-sec" style="display:none;">
+      <div class="sec-t"><span>Multi-Step Synthesis Pathway</span></div>
+      <div class="hbox" id="hist-log"></div>
+    </div>
+    <div>
+      <div class="sec-t"><span>HKDSE Quick Presets (All 12 🎬)</span></div>
+      <div class="grid2" id="preset-grid"></div>
+    </div>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const C_TOOLS=[
+  {id:'extend_c',f:'+ CH₃ / –CH₂–',n:'Extend Straight Chain',s:1,msg:'Click a left/right terminal H or C atom to add Carbon (Max C8).'},
+  {id:'alkene',f:'C = C',n:'Add Double Bond',msg:'Click a Carbon atom to form a C=C double bond.'},
+  {id:'single_c',f:'C – C',n:'Revert to Single Bond',msg:'Click an alkene Carbon to revert C=C to C–C.'},
+  {id:'trim_c',f:'– Remove C',n:'Shorten End Carbon',msg:'Click either terminal Carbon to remove it.'}
+];
+const F_TOOLS=[
+  {id:'oh',f:'–OH',n:'Alcohol (Hydroxyl)',msg:'Click any H or C on the chain to attach –OH.'},
+  {id:'cl',f:'–Cl',n:'Chloroalkane',msg:'Click any H or C on the chain to attach –Cl.'},
+  {id:'br',f:'–Br',n:'Bromoalkane',msg:'Click any H or C on the chain to attach –Br.'},
+  {id:'carbonyl',f:'=O (CHO / C=O)',n:'Aldehyde or Ketone',msg:'Click an end Carbon for –CHO or middle Carbon for C=O.'},
+  {id:'cooh',f:'–COOH',n:'Carboxylic Acid',msg:'Click a terminal Carbon to form –COOH.'},
+  {id:'ester',f:'–COOR\'',n:'Ester Group',msg:'Select R\' length, then click a terminal Carbon.'},
+  {id:'amide',f:'–CONH₂',n:'Unsubstituted Amide',msg:'Click a terminal Carbon to form –CONH₂.'},
+  {id:'namide',f:'–CONHR\'',n:'N-Substituted Amide',msg:'Select R\' length, then click a terminal Carbon.'},
+  {id:'reset_h',f:'↺ Restore –H',n:'Replace FG with H',w:1,msg:'Click a functional group or Carbon to restore H.'}
+];
+const PRESETS=[
+  {id:'methane',t:'Methane',s:'Alkane (C1)'},{id:'but1ene',t:'But-1-ene',s:'Alkene (C4)'},
+  {id:'but2ene',t:'But-2-ene',s:'Alkene (C4)'},{id:'1chloropropane',t:'1-Chloropropane',s:'Haloalkane (C3)'},
+  {id:'propan1ol',t:'Propan-1-ol',s:'1° Alcohol (C3)'},{id:'propan2ol',t:'Propan-2-ol',s:'2° Alcohol (C3)'},
+  {id:'propanal',t:'Propanal',s:'Aldehyde (C3)'},{id:'propanone',t:'Propanone',s:'Ketone (C3)'},
+  {id:'propanoic',t:'Propanoic acid',s:'Carboxylic acid'},{id:'ethylethanoate',t:'Ethyl ethanoate',s:'Ester (C4)'},
+  {id:'ethanamide',t:'Ethanamide',s:'Unsubstituted amide'},{id:'nmethylethanamide',t:'N-Methylethanamide',s:'N-Substituted amide'}
+];
+
+let mol={carbons:[{top:'H',bottom:'H',left:'H',right:'H',bondNext:1,acyl:null}],rPrimeLen:0};
+let hist=[],steps=[],lastSnap=null,appMode='build',curTool='extend_c',selR=1,showLbl=true,halX='Cl',rohL=1,rxnGroups=[],actRxn=null,graph={atoms:[],bonds:[]};
+const BCC=1.55,BCH=1.08,BCO=1.28,BCX=1.38,BOH=0.92;
+const V3=(x,y,z=0)=>new THREE.Vector3(x,y,z),clone=o=>JSON.parse(JSON.stringify(o));
+
+function initUI(){
+  const cg=document.getElementById('chain-grid'),fg=document.getElementById('fg-grid'),pg=document.getElementById('preset-grid');
+  const mk=t=>{const b=document.createElement('button');b.className='t-btn'+(t.s?' sel':'');if(t.w)b.style.gridColumn='span 2';b.innerHTML=`<span class="t-f">${t.f}</span><span class="t-n">${t.n}</span>`;b.onclick=()=>selTool(t,b);return b;};
+  C_TOOLS.forEach(t=>cg.appendChild(mk(t)));F_TOOLS.forEach(t=>fg.appendChild(mk(t)));
+  PRESETS.forEach(p=>{const b=document.createElement('button');b.className='pbtn';b.innerHTML=`${p.t} 🎬<span class="psub">${p.s}</span>`;b.onclick=()=>loadPreset(p.id);pg.appendChild(b);});
+}
+
+function selTool(t,btn){
+  curTool=t.id;document.querySelectorAll('.t-btn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');
+  document.getElementById('r-box').classList.toggle('vis',t.id==='ester'||t.id==='namide');
+  document.getElementById('inst-txt').innerHTML=`<b>${t.n}</b> — ${t.msg}`;
+}
+function setRPrime(l,btn){selR=l;document.querySelectorAll('.r-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.tm);toast.tm=setTimeout(()=>t.classList.remove('show'),2400);}
+
+function normalize(){
+  const n=mol.carbons.length,ac=['COOH','COONa','COO_MINUS','ESTER','AMIDE','NAMIDE','=O'];
+  for(let i=0;i<n;i++){
+    const c=mol.carbons.at(i);if(i<n-1&&c.acyl)c.acyl=null;
+    const bL=i>0?mol.carbons.at(i-1).bondNext:0,bR=i<n-1?c.bondNext:0;
+    if(c.acyl){c.top='=O';c.bottom=null;c.right=c.acyl;c.left=i===0?'H':null;continue;}
+    if(c.top==='=O'){if(bL+bR>2)c.top='H';else{c.bottom=null;c.left=i===0?'H':null;c.right=i===n-1?'H':null;continue;}}
+    const used=bL+bR+(i===0?1:0)+(i===n-1?1:0),rem=4-used;
+    c.left=i===0?(c.left&&!ac.includes(c.left)?c.left:'H'):null;
+    c.right=i===n-1?(c.right&&!ac.includes(c.right)?c.right:'H'):null;
+    if(rem===2){if(!c.top||c.top==='=O')c.top='H';if(!c.bottom)c.bottom='H';}
+    else if(rem===1){if(c.bottom&&c.bottom!=='H'&&(!c.top||c.top==='H'))c.top=c.bottom;if(!c.top||c.top==='=O')c.top='H';c.bottom=null;}
+    else{c.top=null;c.bottom=null;}
+  }
+}
+
+function buildGraph(){
+  normalize();const atoms=[],bonds=[];let nid=1;
+  const addA=(el,x,y,meta={})=>{const id=nid++;atoms.push({id,element:el,x,y,z:0,...meta});return id;};
+  const addB=(a1,a2,order=1)=>bonds.push({a1,a2,order});
+  const sub=(pId,cx,cy,dx,dy,g,ci,dir)=>{
+    if(!g)return;
+    if(g==='H')addB(pId,addA('H',cx+dx*BCH,cy+dy*BCH,{cIndex:ci,slotDir:dir,role:'H_slot'}));
+    else if(g==='Cl'||g==='Br')addB(pId,addA(g,cx+dx*BCX,cy+dy*BCX,{cIndex:ci,slotDir:dir,role:'FG_halo'}));
+    else if(g==='OH'){const o=addA('O',cx+dx*BCO,cy+dy*BCO,{cIndex:ci,slotDir:dir,role:'FG_oh'});addB(pId,o);addB(o,addA('H',cx+dx*(BCO+BOH),cy+dy*(BCO+BOH),{cIndex:ci,slotDir:dir,role:'FG_oh'}));}
+  };
+  const addRChain=(anc,bx,len)=>{
+    let pv=anc;
+    for(let r=0;r<len;r++){
+      const rx=bx+(r+1)*BCC*0.95,rc=addA('C',rx,0,{role:'rprime_C',isLeaving:true});
+      addB(pv,rc);addB(rc,addA('H',rx,BCH,{role:'rprime_H',isLeaving:true}));addB(rc,addA('H',rx,-BCH,{role:'rprime_H',isLeaving:true}));
+      if(r===len-1)addB(rc,addA('H',rx+BCH,0,{role:'rprime_H_end',isLeaving:true}));
+      pv=rc;
+    }
+  };
+  const n=mol.carbons.length,cIds=[];
+  for(let i=0;i<n;i++){const id=addA('C',i*BCC,0,{cIndex:i,role:'main_C'});cIds.push(id);if(i>0)addB(cIds.at(i-1),id,mol.carbons.at(i-1).bondNext);}
+  for(let i=0;i<n;i++){
+    const c=mol.carbons.at(i),cx=i*BCC,cid=cIds.at(i);
+    if(c.acyl){
+      addB(cid,addA('O',cx,BCO,{cIndex:i,slotDir:'top',role:'FG_acyl_topO'}),2);
+      if(i===0)sub(cid,cx,0,-1,0,'H',i,'left');
+      const rL=Math.max(1,mol.rPrimeLen||1);
+      if(c.acyl==='COOH'){const o=addA('O',cx+BCO,0,{cIndex:i,slotDir:'right',role:'FG_acyl',acylPart:'anchorO'});addB(cid,o);addB(o,addA('H',cx+BCO+BOH,0,{cIndex:i,slotDir:'right',role:'FG_acyl',acylPart:'acidH'}));}
+      else if(c.acyl==='COONa'){addB(cid,addA('O',cx+BCO,0,{cIndex:i,slotDir:'right',role:'FG_acyl',acylPart:'anchorO',lbl:'O⁻'}));addA('Na',cx+BCO+1.15,0,{cIndex:i,slotDir:'right',role:'FG_acyl',acylPart:'saltNa',lbl:'Na⁺'});}
+      else if(c.acyl==='COO_MINUS'){addB(cid,addA('O',cx+BCO,0,{cIndex:i,slotDir:'right',role:'FG_acyl',acylPart:'anchorO',lbl:'O⁻'}));}
+      else if(c.acyl==='ESTER'){const o=addA('O',cx+BCO,0,{cIndex:i,slotDir:'right',role:'FG_acyl',acylPart:'anchorO',isLeaving:true});addB(cid,o);addRChain(o,cx+BCO,rL);}
+      else{const nx=cx+BCO*1.05,ni=addA('N',nx,0,{cIndex:i,slotDir:'right',role:'FG_acyl',acylPart:'anchorN',isLeaving:true});addB(cid,ni);addB(ni,addA('H',nx,BOH*1.05,{role:'FG_acyl',isLeaving:true}));if(c.acyl==='AMIDE')addB(ni,addA('H',nx+BOH*1.05,0,{role:'FG_acyl',isLeaving:true}));else addRChain(ni,nx,rL);}
+      continue;
+    }
+    if(c.top==='=O'){addB(cid,addA('O',cx,BCO,{cIndex:i,slotDir:'top',role:'FG_carbonyl'}),2);if(c.left)sub(cid,cx,0,-1,0,c.left,i,'left');if(c.right)sub(cid,cx,0,1,0,c.right,i,'right');continue;}
+    if(c.left)sub(cid,cx,0,-1,0,c.left,i,'left');if(c.right)sub(cid,cx,0,1,0,c.right,i,'right');if(c.top)sub(cid,cx,0,0,1,c.top,i,'top');if(c.bottom)sub(cid,cx,0,0,-1,c.bottom,i,'bottom');
+  }
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;atoms.forEach(a=>{x0=Math.min(x0,a.x);x1=Math.max(x1,a.x);y0=Math.min(y0,a.y);y1=Math.max(y1,a.y);});
+  const ox=(x0+x1)/2,oy=(y0+y1)/2;atoms.forEach(a=>{a.x-=ox;a.y-=oy;});
+  graph={atoms,bonds};
+}
+const totalC=()=>{const l=mol.carbons.at(mol.carbons.length-1);return mol.carbons.length+((l&&(l.acyl==='ESTER'||l.acyl==='NAMIDE'))?(mol.rPrimeLen||1):0);};
+
+// --- THREE.JS SCENE ---
+const box=document.getElementById('canvas-container'),lblBox=document.getElementById('labels-container');
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(40,box.clientWidth/box.clientHeight,0.1,100);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setSize(box.clientWidth,box.clientHeight);renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));box.appendChild(renderer.domElement);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=0.08;controls.maxDistance=36;controls.minDistance=4;
+scene.add(new THREE.AmbientLight(0xffffff,0.72));
+const kl=new THREE.DirectionalLight(0xffffff,1.0);kl.position.set(6,10,14);scene.add(kl);
+const rl=new THREE.DirectionalLight(0xbae6fd,0.55);rl.position.set(-8,-6,8);scene.add(rl);
+
+const SPECS={
+  C:{c:0x111111,r:0.40,sh:100,sp:0x777777,lc:'#fff',sd:'0 1px 3px #000'},
+  H:{c:0xf8fafc,r:0.25,sh:55,sp:0x444444,lc:'#0f172a',sd:'0 0 3px #fff'},
+  O:{c:0xef4444,r:0.36,sh:80,sp:0x666666,lc:'#fff',sd:'0 1px 3px #000'},
+  N:{c:0x3b82f6,r:0.36,sh:80,sp:0x666666,lc:'#fff',sd:'0 1px 3px #000'},
+  Cl:{c:0x22c55e,r:0.42,sh:75,sp:0x555555,lc:'#052e16',sd:'0 0 3px #bbf7d0'},
+  Br:{c:0xb45309,r:0.45,sh:75,sp:0x555555,lc:'#fff',sd:'0 1px 3px #000'},
+  Na:{c:0xa855f7,r:0.42,sh:80,sp:0x666666,lc:'#fff',sd:'0 1px 3px #000'}
+};
+const molGrp=new THREE.Group(),animGrp=new THREE.Group();scene.add(molGrp);scene.add(animGrp);
+let aMeshes=[],bMeshes=[],lbls=[],animLbls=[];
+const haloGeo=new THREE.SphereGeometry(1,24,24),hovHalo=new THREE.Mesh(haloGeo,new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:0.38,side:THREE.BackSide}));
+hovHalo.visible=false;scene.add(hovHalo);
+const cyl1Geo=new THREE.CylinderGeometry(0.085,0.085,1,16),cyl2Geo=new THREE.CylinderGeometry(0.068,0.068,1,16);
+
+function placeCyl(c,p1,p2){
+  const d=new THREE.Vector3().subVectors(p2,p1);c.position.copy(p1).add(p2).multiplyScalar(0.5);c.scale.y=Math.max(0.001,d.length());
+  if(d.lengthSq()>1e-6)c.quaternion.setFromUnitVectors(V3(0,1,0),d.normalize());
+}
+const getBond=(i1,i2)=>bMeshes.find(b=>(b.userData.a1===i1&&b.userData.a2===i2)||(b.userData.a1===i2&&b.userData.a2===i1));
+const getDbl=(i1,i2)=>bMeshes.filter(b=>b.userData.order===2&&((b.userData.a1===i1&&b.userData.a2===i2)||(b.userData.a1===i2&&b.userData.a2===i1)));
+
+function render3D(fit=false){
+  buildGraph();while(molGrp.children.length)molGrp.remove(molGrp.children.at(0));
+  aMeshes=[];bMeshes=[];lbls.forEach(l=>l.el.remove());lbls=[];
+  const map={},gCache={};
+  graph.atoms.forEach(a=>{
+    const s=SPECS[a.element]||SPECS.C;if(!gCache[a.element])gCache[a.element]=new THREE.SphereGeometry(s.r,32,32);
+    const m=new THREE.Mesh(gCache[a.element],new THREE.MeshPhongMaterial({color:s.c,shininess:s.sh,specular:s.sp,transparent:true,opacity:1}));
+    m.position.set(a.x,a.y,0);m.userData={atom:a};molGrp.add(m);aMeshes.push(m);map[a.id]={a,m};
+    const el=document.createElement('div');el.className='albl';el.textContent=a.lbl||a.element;el.style.color=s.lc;el.style.textShadow=s.sd;lblBox.appendChild(el);lbls.push({el,m});
+  });
+  graph.bonds.forEach(b=>{
+    const e1=map[b.a1],e2=map[b.a2];if(!e1||!e2)return;
+    const p1=V3(e1.a.x,e1.a.y),p2=V3(e2.a.x,e2.a.y);
+    if(b.order===1){
+      const c=new THREE.Mesh(cyl1Geo,new THREE.MeshPhongMaterial({color:0xcbd5e1,shininess:60,specular:0x444444,transparent:true,opacity:1}));
+      placeCyl(c,p1,p2);c.userData={a1:b.a1,a2:b.a2,order:1};molGrp.add(c);bMeshes.push(c);
+    }else{
+      const nd=new THREE.Vector3().subVectors(p2,p1).normalize(),perp=V3(-nd.y,nd.x).normalize().multiplyScalar(0.13);
+      ['top','bottom'].forEach(sd=>{
+        const off=perp.clone().multiplyScalar(sd==='top'?1:-1),c=new THREE.Mesh(cyl2Geo,new THREE.MeshPhongMaterial({color:0xcbd5e1,shininess:60,specular:0x444444,transparent:true,opacity:1}));
+        placeCyl(c,p1.clone().add(off),p2.clone().add(off));c.userData={a1:b.a1,a2:b.a2,order:2,side:sd,p1B:p1.clone(),p2B:p2.clone(),perp:off};molGrp.add(c);bMeshes.push(c);
+      });
+    }
+  });
+  if(fit)fitCam(0,0);updateInfo();scanRxns();
+}
+function fitCam(ex=0,sx=0){
+  let sp=4;graph.atoms.forEach(a=>{sp=Math.max(sp,Math.abs(a.x)*2+2.5);});
+  camera.position.set(sx,-0.12*ex,Math.max(9.8+ex,Math.min(29,sp*1.4+ex)));controls.target.set(sx,-0.08*ex,0);camera.up.set(0,1,0);controls.update();
+}
+function resetView(){fitCam(anim.act?3.4:0,anim.act?anim.sx:0);toast('Snapped to 90° Planar Textbook View');}
+function toggleLabels(){showLbl=!showLbl;const b=document.getElementById('btn-labels');b.textContent=`Labels: ${showLbl?'ON':'OFF'}`;b.classList.toggle('active',showLbl);}
+
+// ============================================================================
+// 3. CONTINUOUS NON-OVERLAPPING 3D ANIMATION ENGINE
+//    - Zero teleporting / popping: all reagents start visibly staged & glide smoothly
+//    - Zero vanishing: all by-products (H2O, HCl, Cl-, Na+, OH) park cleanly aside
+//    - Zero floating sticks: dynamic bond opacity auto-locks to endpoint visibility
+//    - Left-to-Left / Right-to-Right + Quadratic Bezier obstacle avoidance
+// ============================================================================
+let anim={act:false,play:false,p:0,spd:1,dur:4.8,hold:0,done:false,pre:null,rxn:null,sx:0,dB:[],dD:[],hl:[],fn:null};
+const cl01=v=>Math.max(0,Math.min(1,v)),subP=(p,s,e)=>cl01((p-s)/(e-s)),ez=t=>t*t*(3-2*t),lp3=(a,b,t)=>V3(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t);
+const qBez=(p0,pc,p2,t)=>{const u=1-t;return V3(u*u*p0.x+2*u*t*pc.x+t*t*p2.x,u*u*p0.y+2*u*t*pc.y+t*t*p2.y);};
+
+function setCrBadge(t){
+  const b=document.getElementById('fx-badge');b.style.display='block';
+  b.style.background=`rgb(${Math.round(234-212*t)},${Math.round(88+75*t)},${Math.round(12+62*t)})`;
+  b.textContent=t<0.3?'🧪 Acidified Cr₂O₇²⁻(aq) [Orange] — Heating...':(t<0.78?'🧪 Cr₂O₇²⁻ [Orange] ──▶ Cr³⁺ [Turning Green...]':'🧪 Cr³⁺(aq) Formed — Solution Turned GREEN!');
+}
+function setFx(txt,bg){const b=document.getElementById('fx-badge');b.style.display='block';b.style.background=bg;b.textContent=txt;}
+function hideFx(){document.getElementById('fx-badge').style.display='none';}
+
+function spA(el,x,y,txt){
+  const s=SPECS[el]||SPECS.C,m=new THREE.Mesh(new THREE.SphereGeometry(s.r,32,32),new THREE.MeshPhongMaterial({color:s.c,shininess:s.sh,specular:s.sp,transparent:true,opacity:1}));
+  m.position.set(x,y,0);animGrp.add(m);
+  const d=document.createElement('div');d.className='albl';d.textContent=txt||el;d.style.color=s.lc;d.style.textShadow=s.sd;lblBox.appendChild(d);
+  const lo={el:d,m};animLbls.push(lo);return{m,lo};
+}
+function spHalo(m,col,sc=1.48){
+  const r=m.geometry?.parameters?.radius||0.35,h=new THREE.Mesh(haloGeo,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.45,side:THREE.BackSide}));
+  h.scale.setScalar(r*sc);h.position.copy(m.position);animGrp.add(h);anim.hl.push({h,m});return h;
+}
+function spB(mA,mB,col=0xcbd5e1){
+  const c=new THREE.Mesh(cyl1Geo,new THREE.MeshPhongMaterial({color:col,shininess:60,specular:0x444444,transparent:true,opacity:1}));
+  placeCyl(c,mA.position,mB.position);animGrp.add(c);const e={c,mA,mB,ba:1};anim.dB.push(e);return e;
+}
+const setBA=(e,a)=>{if(e)e.ba=cl01(a);};
+function spDbl(mA,mB,sep=0){
+  const c1=new THREE.Mesh(cyl2Geo,new THREE.MeshPhongMaterial({color:0xcbd5e1,shininess:60,specular:0x444444,transparent:true,opacity:1}));
+  const c2=new THREE.Mesh(cyl2Geo,new THREE.MeshPhongMaterial({color:0xcbd5e1,shininess:60,specular:0x444444,transparent:true,opacity:1}));
+  animGrp.add(c1);animGrp.add(c2);const d={c1,c2,mA,mB,sep};anim.dD.push(d);return d;
+}
+function syncDyn(){
+  anim.dB.forEach(b=>{
+    const vA=b.mA.visible?(b.mA.material?b.mA.material.opacity:1):0;
+    const vB=b.mB.visible?(b.mB.material?b.mB.material.opacity:1):0;
+    const op=b.ba*Math.min(vA,vB);
+    b.c.material.opacity=op;b.c.visible=op>0.03;
+    if(b.c.visible)placeCyl(b.c,b.mA.position,b.mB.position);
+  });
+  anim.dD.forEach(d=>{
+    const v=new THREE.Vector3().subVectors(d.mB.position,d.mA.position);if(v.lengthSq()<1e-6)return;
+    const vn=v.normalize(),pp=V3(-vn.y,vn.x).normalize().multiplyScalar(0.13*d.sep);
+    if(d.c1.visible)placeCyl(d.c1,d.mA.position.clone().add(pp),d.mB.position.clone().add(pp));
+    if(d.c2.visible)placeCyl(d.c2,d.mA.position.clone().sub(pp),d.mB.position.clone().sub(pp));
+  });
+  anim.hl.forEach(x=>{x.h.visible=x.m.visible&&(!x.m.material||x.m.material.opacity>0.1);x.h.position.copy(x.m.position);});
+}
+function stopAnim(rest=false){
+  while(animGrp.children.length)animGrp.remove(animGrp.children.at(0));
+  animLbls.forEach(l=>l.el.remove());animLbls=[];anim.dB=[];anim.dD=[];anim.hl=[];anim.sx=0;hideFx();
+  if(rest&&anim.act&&anim.pre&&!anim.done)mol=clone(anim.pre);
+  anim.act=false;anim.play=false;anim.fn=null;
+}
+function setSpd(s){anim.spd=s;['05','10','15'].forEach(k=>document.getElementById('spd-'+k).classList.remove('active'));document.getElementById(s===0.5?'spd-05':(s===1?'spd-10':'spd-15')).classList.add('active');}
+function togglePP(){if(!anim.act)return;if(anim.p>=0.999){restartAnim();return;}anim.play=!anim.play;document.getElementById('btn-pp').textContent=anim.play?'⏸ Pause':'▶ Play';}
+function onScrub(v){if(!anim.act||!anim.fn)return;anim.play=false;anim.hold=0;document.getElementById('btn-pp').textContent='▶ Play';anim.p=cl01(v/1000);anim.fn(anim.p);syncDyn();document.getElementById('pct-txt').textContent=`${Math.round(anim.p*100)}%`;}
+function restartAnim(){if(anim.rxn&&anim.pre){mol=clone(anim.pre);startAnim(anim.rxn,clone(anim.pre));}else if(lastSnap)replayLast();}
+function replayLast(){
+  if(!lastSnap)return;if(appMode!=='react')setAppMode('react');
+  if(anim.done||!anim.act){if(hist.length){mol=hist.pop();steps.pop();document.getElementById('btn-undo').style.display=hist.length?'inline-flex':'none';updHist();}else mol=clone(lastSnap.pre);}
+  render3D(false);selectRxn(lastSnap.rxn,null,true);
+}
+
+function startAnim(rxn,pre){
+  stopAnim(false);mol=clone(pre);render3D(false);
+  const tp=rxn.tp,wide=(tp==='ester'||tp==='hyd'||tp==='amide_f');
+  const ex=wide?4.8:3.0,sx=wide?1.55:0.35;
+  anim.sx=sx;fitCam(ex,sx);
+  anim.act=true;anim.play=true;anim.p=0;anim.hold=0;anim.done=false;anim.dur=rxn.dur||4.8;anim.pre=clone(pre);anim.rxn=rxn;
+  lastSnap={pre:clone(pre),rxn};document.getElementById('btn-replay-last').style.display='inline-flex';document.getElementById('btn-pp').textContent='⏸ Pause';
+  const st=document.getElementById('st-txt'),m=rxn.meta;
+
+  // T1: ALKENE ADDITION (Left -> Left C, Right -> Right C)
+  if(tp==='add'){
+    const c1=aMeshes.find(x=>x.userData.atom.role==='main_C'&&x.userData.atom.cIndex===m.d),c2=aMeshes.find(x=>x.userData.atom.role==='main_C'&&x.userData.atom.cIndex===m.d+1);
+    const pr=getDbl(c1.userData.atom.id,c2.userData.atom.id),tc=pr.find(b=>b.userData.side==='top'),bc=pr.find(b=>b.userData.side==='bottom');
+    const p1=c1.position.clone(),p2=c2.position.clone(),mx=(p1.x+p2.x)*0.5;
+    const l1=m.gL==='H'?BCH:(m.gL==='OH'?BCO:BCX),l2=m.gR==='H'?BCH:(m.gR==='OH'?BCO:BCX);
+    const s1=V3(m.br?mx-0.58:p1.x,-3.05),s2=V3(m.br?mx+0.58:p2.x,-3.05),f1=V3(p1.x,-l1),f2=V3(p2.x,-l2);
+    const a1=spA(m.gL==='OH'?'O':m.gL,s1.x,s1.y),a2=spA(m.gR==='OH'?'O':m.gR,s2.x,s2.y);
+    const h1=m.gL==='OH'?spA('H',s1.x,s1.y-BOH):null,h2=m.gR==='OH'?spA('H',s2.x,s2.y-BOH):null;
+    if(h1)spB(a1.m,h1.m);if(h2)spB(a2.m,h2.m);
+    const rb=m.br?spB(a1.m,a2.m,0xfcd34d):null,nb1=spB(c1,a1.m),nb2=spB(c2,a2.m);setBA(nb1,0);setBA(nb2,0);
+    if(!m.br)setFx('🧪 Cold Dilute MnO₄⁻(aq)/H⁺(aq) — Purple Decolorizes','linear-gradient(135deg,#9333ea,#6b21a8)');
+    anim.fn=p=>{
+      const t1=ez(subP(p,0,0.34)),t2=ez(subP(p,0.34,0.66)),t3=ez(subP(p,0.66,1));
+      st.textContent=p<0.34?'Stage 1/3: Reagent approaches C=C (left-to-left, right-to-right)':(p<0.66?'Stage 2/3: C=C double bond splits open!':'Stage 3/3: New groups lock smoothly into 90° vacant sites!');
+      const cP1=p<=0.34?lp3(s1,V3(p1.x,-1.9),t1):lp3(V3(p1.x,-1.9),f1,ez(subP(p,0.34,1))),cP2=p<=0.34?lp3(s2,V3(p2.x,-1.9),t1):lp3(V3(p2.x,-1.9),f2,ez(subP(p,0.34,1)));
+      a1.m.position.copy(cP1);a2.m.position.copy(cP2);if(h1)h1.m.position.set(cP1.x,cP1.y-BOH,0);if(h2)h2.m.position.set(cP2.x,cP2.y-BOH,0);
+      if(bc&&tc){if(p<0.34){bc.visible=true;bc.material.opacity=1;bc.material.color.setHex(0xf59e0b);}else{bc.material.color.setHex(0xf43f5e);bc.material.opacity=Math.max(0,1-t2*1.2);bc.visible=bc.material.opacity>0.03;const pc=tc.userData.perp.clone().multiplyScalar(1-t2);placeCyl(tc,tc.userData.p1B.clone().add(pc),tc.userData.p2B.clone().add(pc));}}
+      if(rb)setBA(rb,p<0.34?1:Math.max(0,1-t2*1.2));
+      setBA(nb1,p<0.66?0:t3);setBA(nb2,p<0.66?0:t3);
+    };
+  }
+  // T2: SUBSTITUTION (Curved Bezier paths; leaving clears first; no vanishing; O⁻—H fixed)
+  else if(tp==='sub'){
+    const dv={right:{dx:1,dy:0,px:0,py:1},left:{dx:-1,dy:0,px:0,py:1},top:{dx:0,dy:1,px:1,py:0},bottom:{dx:0,dy:-1,px:1,py:0}}[m.dir]||{dx:1,dy:0,px:0,py:1};
+    const cM=aMeshes.find(x=>x.userData.atom.role==='main_C'&&x.userData.atom.cIndex===m.ci),cP=cM.position.clone();
+    const lMs=aMeshes.filter(x=>x.userData.atom.cIndex===m.ci&&x.userData.atom.slotDir===m.dir&&x.userData.atom.role!=='main_C');
+    const lM=lMs.find(x=>x.userData.atom.element!=='H')||lMs.at(0),lH=lMs.find(x=>x!==lM)||null,lOrig=lM.position.clone();
+    const oldB=getBond(cM.userData.atom.id,lM.userData.atom.id);
+    if(lH){const sb=getBond(lM.userData.atom.id,lH.userData.atom.id);if(sb)sb.visible=false;spB(lM,lH);}
+    const nL=m.inEl==='O'?BCO:BCX;
+    const sIn=V3(cP.x+dv.dx*2.7+dv.px*1.9,cP.y+dv.dy*2.7+dv.py*1.9),cInCtrl=V3(cP.x+dv.dx*1.35+dv.px*1.15,cP.y+dv.dy*1.35+dv.py*1.15),fIn=V3(cP.x+dv.dx*nL,cP.y+dv.dy*nL);
+    const cLvCtrl=V3(cP.x+dv.dx*2.1-dv.px*1.15,cP.y+dv.dy*2.1-dv.py*1.15),dep=V3(cP.x+dv.dx*3.35-dv.px*1.55,cP.y+dv.dy*3.35-dv.py*1.55);
+    const inO=spA(m.inEl,sIn.x,sIn.y,m.mode==='halo_oh'?'O⁻':(m.mode==='pcl3'?'Cl (PCl₃)':m.inEl));
+    const inH=m.mode==='halo_oh'?spA('H',sIn.x+dv.dx*BOH,sIn.y+dv.dy*BOH,'H'):null;if(inH)spB(inO.m,inH.m);
+    const pt=m.ptEl?spA(m.ptEl,sIn.x+dv.dx*0.95,sIn.y+dv.dy*0.95):null;
+    const rB=pt?spB(inO.m,pt.m,0xfcd34d):null,bpB=pt?spB(lM,pt.m):null;setBA(bpB,0);
+    const nB=spB(cM,inO.m);setBA(nB,0);
+    const lLb=lbls.find(l=>l.m===lM),oTx=lLb?lLb.el.textContent:'';
+    if(m.mode==='halo_oh')setFx(`🔥 Alkaline Hydrolysis (+ OH⁻(aq), heat) — ⁻O–H Displaces ${oTx}⁻`,'linear-gradient(135deg,#0284c7,#059669)');
+    anim.fn=p=>{
+      if(m.mode==='uv'){if(p>0.04&&p<0.68)setFx('⚡ UV Light (hν) — Free Radical Substitution','linear-gradient(135deg,#9333ea,#4f46e5)');else hideFx();}
+      st.textContent=p<0.35?'Stage 1/3: Reagent arcs smoothly toward carbon':(p<0.70?`Stage 2/3: ${oTx} departs cleanly as ${m.mode==='halo_oh'?'⁻O–H':m.inEl} glides in!`:'Stage 3/3: New bond locks in & displaced group parks aside!');
+      const cL=qBez(lOrig,cLvCtrl,dep,ez(subP(p,0.25,0.85)));lM.position.copy(cL);
+      if(lLb)lLb.el.textContent=(m.mode==='halo_oh'&&p>0.40)?oTx+'⁻':oTx;
+      if(lH)lH.position.set(cL.x+dv.dx*BOH,cL.y+dv.dy*BOH,0);
+      const cI=qBez(sIn,cInCtrl,fIn,ez(subP(p,0.05,0.72)));inO.m.position.copy(cI);
+      if(m.mode==='halo_oh'){inO.lo.el.textContent=p>0.58?'O':'O⁻';inH.m.position.set(cI.x+dv.dx*BOH,cI.y+dv.dy*BOH,0);}
+      else if(m.mode==='pcl3')inO.lo.el.textContent=p>0.58?'Cl':'Cl (PCl₃)';
+      if(pt){
+        const pS=V3(sIn.x+dv.dx*0.95,sIn.y+dv.dy*0.95),pC=V3(cP.x+dv.dx*3.15+dv.px*0.3,cP.y+dv.dy*3.15+dv.py*0.3),pE=V3(cL.x-dv.px*BOH,cL.y-dv.py*BOH);
+        pt.m.position.copy(qBez(pS,pC,pE,ez(subP(p,0.15,0.82))));
+        setBA(rB,p<0.22?1:Math.max(0,1-subP(p,0.22,0.42)));
+        setBA(bpB,p<0.62?0:ez(subP(p,0.62,0.82)));
+      }
+      if(oldB){oldB.material.color.setHex(0xf43f5e);oldB.material.opacity=p<0.26?1:Math.max(0,1-subP(p,0.26,0.46));oldB.visible=oldB.material.opacity>0.03;}
+      setBA(nB,p<0.54?0:ez(subP(p,0.54,0.76)));
+    };
+  }
+  // T3: ALCOHOL DEHYDRATION (Left/right preserved H2O; zero vanishing)
+  else if(tp==='elim'){
+    setFx('🔥 Excess conc. H₂SO₄, heat (or Al₂O₃, Δ) — Dehydration (–H₂O)','linear-gradient(135deg,#d97706,#b45309)');
+    const cO=aMeshes.find(x=>x.userData.atom.role==='main_C'&&x.userData.atom.cIndex===m.ci),cA=aMeshes.find(x=>x.userData.atom.role==='main_C'&&x.userData.atom.cIndex===m.ai);
+    const og=aMeshes.filter(x=>x.userData.atom.cIndex===m.ci&&x.userData.atom.slotDir===m.dir&&x.userData.atom.role==='FG_oh');
+    const oM=og.find(x=>x.userData.atom.element==='O'),hM=og.find(x=>x.userData.atom.element==='H');
+    const bCO=getBond(cO.userData.atom.id,oM.userData.atom.id),bOH=getBond(oM.userData.atom.id,hM.userData.atom.id);if(bOH)bOH.visible=false;spB(oM,hM);
+    const aH=aMeshes.find(x=>x.userData.atom.cIndex===m.ai&&x.userData.atom.role==='H_slot'&&x.userData.atom.slotDir===(m.dir==='top'?'top':'bottom'))||aMeshes.find(x=>x.userData.atom.cIndex===m.ai&&x.userData.atom.role==='H_slot');
+    const bCH=getBond(cA.userData.atom.id,aH.userData.atom.id);
+    let sw=null,swS=null,swE=null;
+    if(m.dir==='right'||m.dir==='left'){sw=aMeshes.find(x=>x.userData.atom.cIndex===m.ci&&x.userData.atom.role==='H_slot'&&x.userData.atom.slotDir==='bottom');if(sw){const sb=getBond(cO.userData.atom.id,sw.userData.atom.id);if(sb)sb.visible=false;spB(cO,sw);swS=sw.position.clone();swE=V3(cO.position.x+(m.dir==='right'?1:-1)*BCH,0);}}
+    const cL=aMeshes.find(x=>x.userData.atom.role==='main_C'&&x.userData.atom.cIndex===m.bi),cR=aMeshes.find(x=>x.userData.atom.role==='main_C'&&x.userData.atom.cIndex===m.bi+1);
+    const oldCC=getBond(cL.userData.atom.id,cR.userData.atom.id);if(oldCC)oldCC.visible=false;
+    const dbl=spDbl(cL,cR,0),wB=spB(oM,aH);setBA(wB,0);
+    const oS=oM.position.clone(),hOff=new THREE.Vector3().subVectors(hM.position,oM.position),aS=aH.position.clone(),ey=m.dir==='top'?1:-1,sg=(m.ai<m.ci)?-1:1,mx=(cL.position.x+cR.position.x)*0.5;
+    const drO=V3(mx+(m.ci>=m.ai?1.2:-1.2),ey*2.65);
+    anim.fn=p=>{
+      const tm=ez(subP(p,0.26,0.88));
+      st.textContent=p<0.26?'Stage 1/3: Heat & acid weaken C–OH & adjacent C–H':(p<0.68?'Stage 2/3: –OH & –H detach smoothly as H₂O; C=C closes!':'Stage 3/3: Alkene C=C double bond formed & H₂O parks aside!');
+      [bCO,bCH].forEach(b=>{if(!b)return;b.material.color.setHex(0xf43f5e);b.material.opacity=p<0.26?1:Math.max(0,1-subP(p,0.26,0.45));b.visible=b.material.opacity>0.03;});
+      const cOpos=lp3(oS,drO,tm);oM.position.copy(cOpos);
+      hM.position.copy(cOpos).add(lp3(hOff,V3(-sg*BOH,0),tm));
+      aH.position.copy(lp3(aS,V3(cOpos.x+sg*BOH,cOpos.y),ez(subP(p,0.26,0.72))));
+      setBA(wB,p<0.52?0:ez(subP(p,0.52,0.72)));
+      if(sw)sw.position.copy(lp3(swS,swE,ez(subP(p,0.36,0.78))));
+      dbl.sep=ez(subP(p,0.36,0.78));
+    };
+  }
+  // T4: ALCOHOL OXIDATION (Both [O] visible from t=0; zero popping or vanishing!)
+  else if(tp==='alc_ox'){
+    const cM=aMeshes.find(x=>x.userData.atom.role==='main_C'&&x.userData.atom.cIndex===m.ci),cP=cM.position.clone();
+    const og=aMeshes.filter(x=>x.userData.atom.cIndex===m.ci&&x.userData.atom.slotDir===m.dir&&x.userData.atom.role==='FG_oh');
+    const oM=og.find(x=>x.userData.atom.element==='O'),hM=og.find(x=>x.userData.atom.element==='H');
+    const stCO=getBond(cM.userData.atom.id,oM.userData.atom.id),stOH=getBond(oM.userData.atom.id,hM.userData.atom.id);if(stCO)stCO.visible=false;
+    const dbl=spDbl(cM,oM,0),hs=aMeshes.filter(x=>x.userData.atom.cIndex===m.ci&&x.userData.atom.role==='H_slot');
+    const aH=hs.find(x=>x.userData.atom.slotDir==='bottom')||hs.at(0),sH=hs.find(x=>x!==aH)||null;
+    const stAl=aH?getBond(cM.userData.atom.id,aH.userData.atom.id):null;
+    const dx=(m.ci===0&&mol.carbons.length>1)?-1:1,oS=oM.position.clone(),h1S=hM.position.clone(),hAS=aH.position.clone();
+    let sS=null,sAld=null,sB=null;
+    if(sH){const sb=getBond(cM.userData.atom.id,sH.userData.atom.id);if(sb)sb.visible=false;sS=sH.position.clone();sAld=sH.userData.atom.slotDir==='top'?V3(cP.x+dx*BCH,0):sS.clone();sB=spB(cM,sH);}
+    const ox1S=V3(cP.x+dx*2.5,-2.35),ox1M=V3(cP.x+dx*1.65,-1.75),ox1D=V3(cP.x+dx*2.85,-2.45);
+    const ox1=spA('O',ox1S.x,ox1S.y,'[O]'),w1=spB(ox1.m,hM),w2=spB(ox1.m,aH);setBA(w1,0);setBA(w2,0);
+    const ox2S=V3(cP.x+dx*3.15,1.75),ox2W=V3(cP.x+dx*2.55,1.35);
+    const ox2=(m.mode==='acid'&&sH)?spA('O',ox2S.x,ox2S.y,'[O]'):null;
+    const aCO=ox2?spB(cM,ox2.m):null,aOH=ox2?spB(ox2.m,sH):null;setBA(aCO,0);setBA(aOH,0);
+    anim.fn=p=>{
+      setCrBadge(ez(subP(p,0.15,0.8)));const pA=m.mode==='acid'?subP(p,0,0.52):p,pB=subP(p,0.52,1);
+      st.textContent=m.mode!=='acid'?(p<0.3?'Stage 1/3: [O] approaches alcohol':(p<0.68?'Stage 2/3: [O] removes 2H cleanly as H₂O & forms C=O!':`Stage 3/3: ${m.mode==='ald'?'Aldehyde':'Ketone'} formed; H₂O parks aside!`))
+        :(p<0.52?'Stage 1/2 (Reflux): First [O] removes 2H as H₂O → Aldehyde':'Stage 2/2 (Reflux): Second [O] glides into C–H → Carboxylic acid!');
+      [stOH,stAl].forEach(b=>{if(!b)return;b.material.color.setHex(0xf43f5e);b.material.opacity=pA<0.32?1:Math.max(0,1-subP(pA,0.32,0.55));b.visible=b.material.opacity>0.03;});
+      const cOx=pA<=0.35?lp3(ox1S,ox1M,ez(subP(pA,0,0.35))):lp3(ox1M,ox1D,ez(subP(p,0.45,0.92)));
+      ox1.m.position.copy(cOx);ox1.lo.el.textContent=pA>0.5?'O':'[O]';
+      const tw=ez(subP(pA,0.32,0.78));
+      hM.position.copy(pA<=0.32?h1S:lp3(h1S,V3(cOx.x+dx*BOH,cOx.y),tw));
+      aH.position.copy(pA<=0.32?hAS:lp3(hAS,V3(cOx.x-dx*BOH,cOx.y),tw));
+      const wa=pA<0.5?0:ez(subP(pA,0.5,0.78));setBA(w1,wa);setBA(w2,wa);
+      const mt=ez(subP(pA,0.36,0.85));oM.position.copy(lp3(oS,V3(cP.x,BCO),mt));dbl.sep=mt;
+      if(sH&&m.mode!=='acid')sH.position.copy(lp3(sS,sAld,mt));
+      if(sH&&ox2){
+        if(p<=0.52){sH.position.copy(lp3(sS,sAld,mt));ox2.m.position.copy(lp3(ox2S,ox2W,ez(pA)));ox2.lo.el.textContent='[O]';setBA(sB,1);setBA(aCO,0);setBA(aOH,0);}
+        else{
+          sH.position.copy(lp3(sAld,V3(cP.x+dx*(BCO+BOH),0),ez(subP(pB,0.08,0.68))));
+          ox2.m.position.copy(qBez(ox2W,V3(cP.x+dx*1.45,0.85),V3(cP.x+dx*BCO,0),ez(subP(pB,0.12,0.82))));
+          ox2.lo.el.textContent=pB>0.62?'O':'[O]';
+          sB.c.material.color.setHex(0xf43f5e);setBA(sB,Math.max(0,1-subP(pB,0.10,0.38)));
+          const na=ez(subP(pB,0.52,0.86));setBA(aCO,na);setBA(aOH,na);
+        }
+      }
+    };
+  }
+  // T5: ALDEHYDE OXIDATION (H shifts outward first; [O] arcs into gap cleanly)
+  else if(tp==='ald_ox'){
+    const dx=(m.ci===0&&mol.carbons.length>1)?-1:1,cM=aMeshes.find(x=>x.userData.atom.role==='main_C'&&x.userData.atom.cIndex===m.ci),cP=cM.position.clone();
+    const aH=aMeshes.find(x=>x.userData.atom.cIndex===m.ci&&x.userData.atom.role==='H_slot'),oldB=getBond(cM.userData.atom.id,aH.userData.atom.id),hS=aH.position.clone();
+    const ox=spA('O',cP.x+dx*2.35,1.85,'[O]'),nCO=spB(cM,ox.m),nOH=spB(ox.m,aH);setBA(nCO,0);setBA(nOH,0);
+    anim.fn=p=>{
+      setCrBadge(ez(subP(p,0.18,0.78)));st.textContent=p<0.34?'Stage 1/3: [O] approaches –CHO':(p<0.72?'Stage 2/3: H shifts outward & [O] inserts cleanly!':'Stage 3/3: Carboxylic acid (–COOH) formed!');
+      aH.position.copy(lp3(hS,V3(cP.x+dx*(BCO+BOH),0),ez(subP(p,0.22,0.66))));
+      ox.m.position.copy(qBez(V3(cP.x+dx*2.35,1.85),V3(cP.x+dx*1.35,0.9),V3(cP.x+dx*BCO,0),ez(subP(p,0.08,0.74))));
+      ox.lo.el.textContent=p>0.58?'O':'[O]';
+      if(oldB){oldB.material.color.setHex(0xf43f5e);oldB.material.opacity=p<0.24?1:Math.max(0,1-subP(p,0.24,0.44));oldB.visible=oldB.material.opacity>0.03;}
+      const na=p<0.54?0:ez(subP(p,0.54,0.80));setBA(nCO,na);setBA(nOH,na);
+    };
+  }
+  // T6: CARBONYL REDUCTION
+  else if(tp==='red'){
+    setFx(`🧪 Hydride Reduction (${m.tag}) — Adds 2[H] across C=O`,'linear-gradient(135deg,#0284c7,#1d4ed8)');
+    const cM=aMeshes.find(x=>x.userData.atom.role==='main_C'&&x.userData.atom.cIndex===m.ci),oM=aMeshes.find(x=>x.userData.atom.cIndex===m.ci&&x.userData.atom.role==='FG_carbonyl');
+    const cP=cM.position.clone(),oP=oM.position.clone(),pr=getDbl(cM.userData.atom.id,oM.userData.atom.id),kc=pr.find(b=>b.userData.side==='top'),bc=pr.find(b=>b.userData.side==='bottom');
+    const hO=spA('H',oP.x+1.85,oP.y+1.85,'[H]'),hC=spA('H',cP.x+1.85,-2.25,'[H]'),bO=spB(oM,hO.m),bC=spB(cM,hC.m);setBA(bO,0);setBA(bC,0);
+    anim.fn=p=>{
+      const t2=ez(subP(p,0.34,0.68));st.textContent=p<0.34?`Stage 1/3: Top [H] targets O & bottom [H] targets C (${m.tag})`:(p<0.68?'Stage 2/3: C=O double bond splits into C–O!':'Stage 3/3: Alcohol formed!');
+      hO.m.position.copy(qBez(V3(oP.x+1.85,oP.y+1.85),V3(oP.x+0.65,oP.y+1.2),V3(oP.x,oP.y+BOH),ez(subP(p,0,0.82))));
+      hC.m.position.copy(qBez(V3(cP.x+1.85,-2.25),V3(cP.x+0.65,-1.55),V3(cP.x,-BCH),ez(subP(p,0,0.82))));
+      hO.lo.el.textContent=p>0.68?'H':'[H]';hC.lo.el.textContent=p>0.68?'H':'[H]';
+      if(bc&&kc){if(p<0.34){bc.visible=true;bc.material.opacity=1;bc.material.color.setHex(0xf59e0b);}else{bc.material.color.setHex(0xf43f5e);bc.material.opacity=Math.max(0,1-t2*1.2);bc.visible=bc.material.opacity>0.03;const pc=kc.userData.perp.clone().multiplyScalar(1-t2);placeCyl(kc,kc.userData.p1B.clone().add(pc),kc.userData.p2B.clone().add(pc));}}
+      const ba=p<0.62?0:ez(subP(p,0.62,0.88));setBA(bO,ba);setBA(bC,ba);
+    };
+  }
+  // T7: CARBOXYLIC ACID NEUTRALIZATION (Left H attaches to left of ⁻O–H -> H–O–H; zero vanishing)
+  else if(tp==='neut'){
+    setFx('🧪 Neutralization (+ NaOH(aq)) — ⁻O–H Abstracts H⁺ to Form Salt + H₂O','linear-gradient(135deg,#7c3aed,#2563eb)');
+    const aO=aMeshes.find(x=>x.userData.atom.acylPart==='anchorO'),aH=aMeshes.find(x=>x.userData.atom.acylPart==='acidH');
+    const stOH=getBond(aO.userData.atom.id,aH.userData.atom.id),oP=aO.position.clone(),hOrig=aH.position.clone(),oLb=lbls.find(l=>l.m===aO);
+    const ohO=spA('O',oP.x+3.1,-1.55,'O⁻'),ohH=spA('H',oP.x+3.1+BOH,-1.55,'H');spB(ohO.m,ohH.m);
+    const na=spA('Na',oP.x+2.85,1.55,'Na⁺'),wB=spB(ohO.m,aH);setBA(wB,0);
+    anim.fn=p=>{
+      st.textContent=p<0.34?'Stage 1/3: Na⁺ and ⁻O–H approach –COOH':(p<0.66?'Stage 2/3: Acidic H (left) joins left side of ⁻O–H → H₂O!':'Stage 3/3: Sodium carboxylate (–COO⁻Na⁺) formed & H₂O parks aside!');
+      const mt=V3(oP.x+1.95,-0.85),cO=p<=0.34?lp3(V3(oP.x+3.1,-1.55),mt,ez(subP(p,0,0.34))):(p<=0.66?mt:lp3(mt,V3(oP.x+3.25,-1.85),ez(subP(p,0.66,1))));
+      ohO.m.position.copy(cO);ohO.lo.el.textContent=p>0.50?'O':'O⁻';ohH.m.position.set(cO.x+BOH,cO.y,0);
+      if(stOH){stOH.material.color.setHex(0xf43f5e);stOH.material.opacity=p<0.32?1:Math.max(0,1-subP(p,0.32,0.48));stOH.visible=stOH.material.opacity>0.03;}
+      aH.position.copy(p<=0.32?hOrig:lp3(hOrig,V3(cO.x-BOH,cO.y),ez(subP(p,0.32,0.66))));
+      if(oLb)oLb.el.textContent=p>0.46?'O⁻':'O';
+      setBA(wB,p<0.48?0:ez(subP(p,0.48,0.66)));
+      na.m.position.copy(qBez(V3(oP.x+2.85,1.55),V3(oP.x+1.75,0.75),V3(oP.x+1.15,0),ez(subP(p,0.22,0.88))));
+    };
+  }
+  // T7B: ACIDIFICATION (+ H+(aq))
+  else if(tp==='acidify'){
+    setFx('🧪 Acidification (+ H⁺(aq)) — Regenerates –COOH','linear-gradient(135deg,#0284c7,#16a34a)');
+    const aO=aMeshes.find(x=>x.userData.atom.acylPart==='anchorO'),naM=aMeshes.find(x=>x.userData.atom.acylPart==='saltNa');
+    const oP=aO.position.clone(),oLb=lbls.find(l=>l.m===aO),naS=naM?naM.position.clone():null;
+    const hI=spA('H',oP.x+2.35,-1.55,'H⁺'),nOH=spB(aO,hI.m);setBA(nOH,0);
+    anim.fn=p=>{
+      const t=ez(subP(p,0.12,0.78));st.textContent=p<0.45?'Stage 1/2: H⁺(aq) approaches –COO⁻':'Stage 2/2: O–H covalent bond forms → –COOH!';
+      hI.m.position.copy(qBez(V3(oP.x+2.35,-1.55),V3(oP.x+1.4,-0.6),V3(oP.x+BOH,0),t));hI.lo.el.textContent=p>0.62?'H':'H⁺';if(oLb)oLb.el.textContent=p>0.62?'O':'O⁻';
+      if(naM)naM.position.copy(lp3(naS,V3(oP.x+2.75,1.45),ez(subP(p,0.05,0.72))));
+      setBA(nOH,p<0.54?0:ez(subP(p,0.54,0.82)));
+    };
+  }
+  // T8: CARBOXYLIC ACID REDUCTION (+ LiAlH4)
+  else if(tp==='acid_red'){
+    setFx('🧪 Reduction (1. LiAlH₄, dry ether  2. H⁺(aq)) — –COOH → –CH₂OH','linear-gradient(135deg,#0284c7,#1d4ed8)');
+    const n=mol.carbons.length,cM=aMeshes.find(x=>x.userData.atom.role==='main_C'&&x.userData.atom.cIndex===n-1);
+    const tO=aMeshes.find(x=>x.userData.atom.role==='FG_acyl_topO'),rO=aMeshes.find(x=>x.userData.atom.acylPart==='anchorO'),rH=aMeshes.find(x=>x.userData.atom.acylPart==='acidH');
+    const cP=cM.position.clone(),tOP=tO.position.clone(),rOS=rO.position.clone();
+    const stCO=getBond(cM.userData.atom.id,rO.userData.atom.id),stOH=getBond(rO.userData.atom.id,rH.userData.atom.id);if(stOH)stOH.visible=false;spB(rO,rH);
+    getDbl(cM.userData.atom.id,tO.userData.atom.id).forEach(b=>{b.visible=false;});const tDbl=spDbl(cM,tO,1);
+    const hW=spA('H',cP.x+1.85,-2.35,'[H]'),hT=spA('H',cP.x-0.55,2.55,'[H]'),hB=spA('H',cP.x-0.55,-2.55,'[H]'),hE=spA('H',cP.x+2.75,1.55,'[H]');
+    const wB=spB(rO,hW.m),bT=spB(cM,hT.m),bB=spB(cM,hB.m),bE=spB(tO,hE.m);[wB,bT,bB,bE].forEach(b=>setBA(b,0));
+    anim.fn=p=>{
+      const t2=ez(subP(p,0.44,0.94));st.textContent=p<0.44?'Stage 1/2: LiAlH₄ cleaves C–OH (H₂O parks cleanly aside)':'Stage 2/2: C=O reduces smoothly into 1° Alcohol (–CH₂OH)!';
+      if(stCO){stCO.material.color.setHex(0xf43f5e);stCO.material.opacity=Math.max(0,1-subP(p,0.14,0.36));stCO.visible=stCO.material.opacity>0.03;}
+      const dO=lp3(rOS,V3(cP.x+3.25,-2.05),ez(subP(p,0.18,0.78)));rO.position.copy(dO);rH.position.set(dO.x+BOH,dO.y,0);
+      const wLeft=V3(dO.x-BOH,dO.y);hW.m.position.copy(p<0.42?lp3(V3(cP.x+1.85,-2.35),wLeft,ez(subP(p,0.05,0.42))):wLeft);hW.lo.el.textContent=p>0.38?'H':'[H]';
+      setBA(wB,p<0.32?0:ez(subP(p,0.32,0.48)));
+      tO.position.copy(lp3(tOP,V3(cP.x+BCO,0),ez(subP(p,0.42,0.80))));tDbl.sep=Math.max(0,1-subP(p,0.42,0.68));tDbl.c2.visible=tDbl.sep>0.04;
+      hT.m.position.copy(lp3(V3(cP.x-0.55,2.55),V3(cP.x,BCH),t2));hB.m.position.copy(lp3(V3(cP.x-0.55,-2.55),V3(cP.x,-BCH),t2));hE.m.position.copy(lp3(V3(cP.x+2.75,1.55),V3(cP.x+BCO+BOH,0),t2));
+      [hT,hB,hE].forEach(o=>{o.lo.el.textContent=p>0.78?'H':'[H]';});
+      const na=p<0.68?0:ez(subP(p,0.68,0.92));[bT,bB,bE].forEach(b=>setBA(b,na));
+    };
+  }
+  // T9: ESTERIFICATION (Pink –OH left + Blue –H right -> horizontal H–O–H; zero crossing, zero vanishing!)
+  else if(tp==='ester'){
+    setFx('🔥 Esterification (conc. H₂SO₄, heat ⇌) — Pink –OH (acid) + Blue –H (alcohol) → H₂O','linear-gradient(135deg,#db2777,#2563eb)');
+    const n=mol.carbons.length,cM=aMeshes.find(x=>x.userData.atom.role==='main_C'&&x.userData.atom.cIndex===n-1);
+    const aO=aMeshes.find(x=>x.userData.atom.acylPart==='anchorO'),aH=aMeshes.find(x=>x.userData.atom.acylPart==='acidH'),cP=cM.position.clone(),aOS=aO.position.clone(),aHS=aH.position.clone();
+    spHalo(aO,0xec4899,1.5);spHalo(aH,0xec4899,1.5);
+    const stCO=getBond(cM.userData.atom.id,aO.userData.atom.id),stOH=getBond(aO.userData.atom.id,aH.userData.atom.id);if(stOH)stOH.visible=false;spB(aO,aH,0xf472b6);
+    const sX=cP.x+3.85,sY=0.55,alO=spA('O',sX,sY),alH=spA('H',sX-BOH,sY);spHalo(alH.m,0x38bdf8,1.55);spHalo(alO.m,0x38bdf8,1.42);
+    const alOH=spB(alO.m,alH.m,0x38bdf8),rPts=[];let pv=alO.m;
+    for(let r=0;r<m.rLen;r++){
+      const ox=(r+1)*BCC*0.95,rc=spA('C',sX+ox,sY),ht=spA('H',sX+ox,sY+BCH),hb=spA('H',sX+ox,sY-BCH);
+      spB(pv,rc.m);spB(rc.m,ht.m);spB(rc.m,hb.m);rPts.push({o:rc,dx:ox,dy:0},{o:ht,dx:ox,dy:BCH},{o:hb,dx:ox,dy:-BCH});
+      if(r===m.rLen-1){const he=spA('H',sX+ox+BCH,sY);spB(rc.m,he.m);rPts.push({o:he,dx:ox+BCH,dy:0});}
+      pv=rc.m;
+    }
+    const nEB=spB(cM,alO.m,0x38bdf8),wB=spB(aO,alH.m);setBA(nEB,0);setBA(wB,0);
+    anim.fn=p=>{
+      const t1=ez(subP(p,0,0.30)),t2=ez(subP(p,0.30,0.72));
+      st.textContent=p<0.30?'Stage 1/3: Alcohol (H–OR\') approaches –COOH':(p<0.72?'Stage 2/3: Pink –OH (left) & Blue –H (right) drop down cleanly into H₂O!':'Stage 3/3: –OR\' bonds to C=O to form Ester + H₂O!');
+      const hv=V3(cP.x+2.55,0.35),cAl=p<=0.30?lp3(V3(sX,sY),hv,t1):lp3(hv,V3(cP.x+BCO,0),ez(subP(p,0.30,0.76)));
+      alO.m.position.copy(cAl);rPts.forEach(pt=>pt.o.m.position.set(cAl.x+pt.dx,cAl.y+pt.dy,0));
+      if(stCO){stCO.material.color.setHex(0xf43f5e);stCO.material.opacity=p<0.26?1:Math.max(0,1-subP(p,0.26,0.44));stCO.visible=stCO.material.opacity>0.03;}
+      setBA(alOH,p<0.28?1:Math.max(0,1-subP(p,0.28,0.46)));
+      const wPark=V3(cP.x+1.85,-2.25),cAO=p<=0.26?aOS:lp3(aOS,wPark,ez(subP(p,0.26,0.78)));
+      aO.position.copy(cAO);
+      aH.position.copy(p<=0.26?aHS:qBez(aHS,V3(cP.x+0.9,-1.5),V3(cAO.x-BOH,cAO.y),ez(subP(p,0.26,0.72))));
+      alH.m.position.copy(p<=0.28?V3(cAl.x-BOH,cAl.y):lp3(V3(hv.x-BOH,hv.y),V3(cAO.x+BOH,cAO.y),t2));
+      setBA(wB,p<0.54?0:ez(subP(p,0.54,0.72)));
+      setBA(nEB,p<0.56?0:ez(subP(p,0.56,0.80)));
+    };
+  }
+  // T10: AMIDE FORMATION (NH3 staged visibly from t=0; zero floating sticks; zero clipping!)
+  else if(tp==='amide_f'){
+    const n=mol.carbons.length,cM=aMeshes.find(x=>x.userData.atom.role==='main_C'&&x.userData.atom.cIndex===n-1);
+    const aO=aMeshes.find(x=>x.userData.atom.acylPart==='anchorO'),aH=aMeshes.find(x=>x.userData.atom.acylPart==='acidH'),cP=cM.position.clone(),oOrig=aO.position.clone(),hOrig=aH.position.clone();
+    const stCO=getBond(cM.userData.atom.id,aO.userData.atom.id),stOH=getBond(aO.userData.atom.id,aH.userData.atom.id);if(stOH)stOH.visible=false;
+    const fN=V3(cP.x+BCO*1.05,0);
+    if(m.rt==='pcl3'){
+      setFx('🧪 Amide Route 1: + PCl₃ (→ R–COCl) ──▶ + NH₃ (→ R–CONH₂ + HCl)','linear-gradient(135deg,#059669,#2563eb)');
+      spB(aO,aH);const cl=spA('Cl',cP.x+2.45,-2.15,'Cl (PCl₃)'),cCl=spB(cM,cl.m);setBA(cCl,0);
+      const nPark=V3(cP.x+4.35,1.45),nHov=V3(cP.x+3.25,1.15);
+      const nO=spA('N',nPark.x,nPark.y),hU=spA('H',nPark.x,nPark.y+BOH*1.05),hR=spA('H',nPark.x+BOH*1.05,nPark.y),hL=spA('H',nPark.x,nPark.y-BOH*1.05);
+      spB(nO.m,hU.m);spB(nO.m,hR.m);const nhB=spB(nO.m,hL.m),cNB=spB(cM,nO.m),hclB=spB(cl.m,hL.m);setBA(cNB,0);setBA(hclB,0);
+      const oPark=V3(cP.x+1.55,2.35);
+      anim.fn=p=>{
+        const pA=subP(p,0,0.46),pB=subP(p,0.46,1);
+        if(p<0.46){
+          st.textContent='Stage 1/2 (+ PCl₃): –OH moves upward-left while Cl arcs into C → R–COCl!';
+          const oCur=lp3(oOrig,oPark,ez(subP(pA,0.12,0.85)));aO.position.copy(oCur);aH.position.set(oCur.x+BOH,oCur.y,0);
+          if(stCO){stCO.material.color.setHex(0xf43f5e);stCO.material.opacity=Math.max(0,1-subP(pA,0.12,0.38));stCO.visible=stCO.material.opacity>0.03;}
+          cl.m.position.copy(qBez(V3(cP.x+2.45,-2.15),V3(cP.x+1.35,-1.15),V3(cP.x+BCX,0),ez(subP(pA,0.20,0.88))));
+          cl.lo.el.textContent=pA>0.58?'Cl':'Cl (PCl₃)';
+          setBA(cCl,ez(subP(pA,0.55,0.88)));
+          const cN=lp3(nPark,nHov,ez(pA));nO.m.position.copy(cN);hU.m.position.set(cN.x,cN.y+BOH*1.05,0);hR.m.position.set(cN.x+BOH*1.05,cN.y,0);hL.m.position.set(cN.x,cN.y-BOH*1.05,0);
+          setBA(nhB,1);setBA(cNB,0);setBA(hclB,0);
+        }else{
+          st.textContent='Stage 2/2 (+ NH₃): Cl drops downward & captures bottom H of NH₃ → R–CONH₂ + HCl!';
+          aO.position.copy(oPark);aH.position.set(oPark.x+BOH,oPark.y,0);if(stCO)stCO.visible=false;
+          const cClP=lp3(V3(cP.x+BCX,0),V3(cP.x+3.45,-2.05),ez(subP(pB,0.08,0.72)));cl.m.position.copy(cClP);
+          cCl.c.material.color.setHex(0xf43f5e);setBA(cCl,Math.max(0,1-subP(pB,0.08,0.32)));
+          const cN=qBez(nHov,V3(cP.x+2.05,0.45),fN,ez(subP(pB,0.18,0.78)));nO.m.position.copy(cN);hU.m.position.set(cN.x,cN.y+BOH*1.05,0);hR.m.position.set(cN.x+BOH*1.05,cN.y,0);
+          setBA(nhB,Math.max(0,1-subP(pB,0.22,0.42)));
+          hL.m.position.copy(pB<0.22?V3(cN.x,cN.y-BOH*1.05):lp3(V3(nHov.x,nHov.y-BOH*1.05),V3(cClP.x-BOH,cClP.y),ez(subP(pB,0.22,0.74))));
+          setBA(hclB,pB<0.56?0:ez(subP(pB,0.56,0.78)));
+          setBA(cNB,pB<0.52?0:ez(subP(pB,0.52,0.82)));
+        }
+      };
+    }else{
+      setFx('🔥 Amide Route 2: + NH₃ (→ R–COO⁻NH₄⁺) ──▶ Strong Heat (–H₂O → R–CONH₂)','linear-gradient(135deg,#d97706,#2563eb)');
+      const oLb=lbls.find(l=>l.m===aO),sN=V3(cP.x+3.15,0),nO=spA('N',cP.x+4.15,0),hU=spA('H',cP.x+4.15,0.95),hR=spA('H',cP.x+5.1,0),hB=spA('H',cP.x+4.15,-0.95);
+      spB(nO.m,hU.m);spB(nO.m,hR.m);const bBot=spB(nO.m,hB.m),bSH=spB(nO.m,aH),cNB=spB(cM,nO.m),w1=spB(aO,aH),w2=spB(aO,hB.m);
+      setBA(bSH,0);setBA(cNB,0);setBA(w2,0);
+      anim.fn=p=>{
+        const pA=subP(p,0,0.46),pB=subP(p,0.46,1);
+        if(p<0.46){
+          st.textContent='Stage 1/2 (+ NH₃): H⁺ transfers cleanly to left side of NH₃ → R–COO⁻ NH₄⁺!';
+          const cN=lp3(V3(cP.x+4.15,0),sN,ez(subP(pA,0,0.65)));nO.m.position.copy(cN);hU.m.position.set(cN.x,BOH*1.05,0);hR.m.position.set(cN.x+BOH*1.05,0,0);hB.m.position.set(cN.x,-BOH*1.05,0);
+          aH.position.copy(lp3(hOrig,V3(cN.x-BOH*1.02,0),ez(subP(pA,0.32,0.85))));
+          setBA(w1,Math.max(0,1-subP(pA,0.30,0.55)));setBA(bSH,ez(subP(pA,0.55,0.88)));setBA(w2,0);setBA(cNB,0);
+          if(oLb)oLb.el.textContent=pA>0.52?'O⁻':'O';nO.lo.el.textContent=pA>0.58?'N⁺':'N';
+        }else{
+          st.textContent='Stage 2/2 (Heat Δ): O⁻ + 2H drop downward as H₂O while –NH₂ glides to C!';
+          if(stCO){stCO.material.color.setHex(0xf43f5e);stCO.material.opacity=Math.max(0,1-subP(pB,0.08,0.32));stCO.visible=stCO.material.opacity>0.03;}
+          setBA(bSH,Math.max(0,1-subP(pB,0.10,0.32)));setBA(bBot,Math.max(0,1-subP(pB,0.10,0.32)));
+          const wP=lp3(oOrig,V3(cP.x+2.15,-2.35),ez(subP(pB,0.12,0.78)));aO.position.copy(wP);if(oLb)oLb.el.textContent=pB>0.45?'O':'O⁻';
+          aH.position.copy(lp3(V3(sN.x-BOH*1.02,0),V3(wP.x-BOH,wP.y),ez(subP(pB,0.15,0.72))));
+          hB.m.position.copy(lp3(V3(sN.x,-BOH*1.05),V3(wP.x+BOH,wP.y),ez(subP(pB,0.15,0.72))));
+          const wb=ez(subP(pB,0.45,0.74));setBA(w1,wb);setBA(w2,wb);
+          const cN=lp3(sN,fN,ez(subP(pB,0.28,0.82)));nO.m.position.copy(cN);nO.lo.el.textContent=pB>0.45?'N':'N⁺';hU.m.position.set(cN.x,BOH*1.05,0);hR.m.position.set(cN.x+BOH*1.05,0,0);
+          setBA(cNB,ez(subP(pB,0.52,0.84)));
+        }
+      };
+    }
+  }
+  // T11: ESTER & AMIDE HYDROLYSIS (Horizontal H(L)–O–H(R): Left H–O -> Acid, Right H -> Amine/Alcohol; +3.45 wide gap!)
+  else if(tp==='hyd'){
+    const isAc=m.med==='acid',isEs=m.sc==='ester';
+    setFx(isAc?`🔥 Acid Hydrolysis (+ H₂O / H⁺(aq), heat) — Left H–O → Acid | Right H → ${isEs?'Alcohol':'Ammonium Ion'}!`:'🔥 Alkaline Hydrolysis (+ OH⁻(aq), heat) — Irreversible → Forms R–COO⁻!',isAc?'linear-gradient(135deg,#dc2626,#d97706)':'linear-gradient(135deg,#2563eb,#059669)');
+    const n=mol.carbons.length,cM=aMeshes.find(x=>x.userData.atom.role==='main_C'&&x.userData.atom.cIndex===n-1),cP=cM.position.clone();
+    const lMs=aMeshes.filter(x=>x.userData.atom.isLeaving),anc=aMeshes.find(x=>x.userData.atom.acylPart==='anchorO'||x.userData.atom.acylPart==='anchorN');
+    const clB=getBond(cM.userData.atom.id,anc.userData.atom.id),lIds=new Set(lMs.map(x=>x.userData.atom.id));
+    const inBs=bMeshes.filter(b=>lIds.has(b.userData.a1)&&lIds.has(b.userData.a2));
+    const mInit=lMs.map(x=>({m:x,p:x.position.clone()})),bInit=inBs.map(b=>({b,p:b.position.clone()})),ancS=anc.position.clone(),ancLb=lbls.find(l=>l.m===anc);
+    spHalo(cM,0xf43f5e,1.38);spHalo(anc,0x38bdf8,1.45);
+    const sOX=cP.x+1.05,sOY=-2.25,fO=V3(cP.x+BCO,0);
+    const inO=spA('O',sOX,sOY,isAc?'O':'O⁻'),inHR=spA('H',sOX+BOH,sOY,'H'),bR=spB(inO.m,inHR.m,0x38bdf8);
+    const inHL=isAc?spA('H',sOX-BOH,sOY,'H'):null;if(inHL)spB(inO.m,inHL.m,0xf472b6);
+    const exH=(isAc&&!isEs)?spA('H',ancS.x+2.15,-2.25,'H⁺'):null,exB=exH?spB(anc,exH.m):null;setBA(exB,0);
+    const nOB=spB(cM,inO.m,0xf472b6),capB=spB(anc,inHR.m,0x38bdf8);setBA(nOB,0);setBA(capB,0);
+    anim.fn=p=>{
+      st.textContent=p<0.30?`Stage 1/3: ${isAc?'H–O–H aligns horizontally (left H–O for acid, right H for leaving group)':'Hydroxide (⁻O–H) aligns below bond'}`
+        :(p<0.70?`Stage 2/3: Bond cleaves; leaving group shifts wide right & captures right H!`:`Stage 3/3: Cleanly separated ${isAc?'R–COOH':'R–COO⁻'} + ${isEs?'Alcohol':(isAc?'Ammonium ion':'Amine / NH₃')}!`);
+      if(clB){clB.material.color.setHex(0xf43f5e);clB.material.opacity=p<0.22?1:Math.max(0,1-subP(p,0.22,0.40));clB.visible=clB.material.opacity>0.03;}
+      const dx=ez(subP(p,0.20,0.78))*3.45;
+      mInit.forEach(x=>x.m.position.set(x.p.x+dx,x.p.y,0));bInit.forEach(x=>x.b.position.set(x.p.x+dx,x.p.y,0));
+      const cAnc=anc.position.clone(),cInO=qBez(V3(sOX,sOY),V3(cP.x+0.95,-1.15),fO,ez(subP(p,0.24,0.76)));
+      inO.m.position.copy(cInO);inO.lo.el.textContent=isAc?'O':'O⁻';
+      if(inHL){const ang=Math.PI+ez(subP(p,0.28,0.84))*Math.PI;inHL.m.position.set(cInO.x+Math.cos(ang)*BOH,cInO.y+Math.sin(ang)*BOH,0);}
+      setBA(bR,p<0.28?1:Math.max(0,1-subP(p,0.28,0.44)));
+      inHR.m.position.copy(qBez(V3(sOX+BOH,sOY),V3(sOX+2.15,-0.95),V3(cAnc.x-BOH*1.02,cAnc.y),ez(subP(p,0.22,0.74))));
+      setBA(capB,p<0.52?0:ez(subP(p,0.52,0.74)));
+      if(exH){
+        exH.m.position.copy(lp3(V3(ancS.x+2.15,-2.25),V3(cAnc.x,cAnc.y-BOH*1.05),ez(subP(p,0.30,0.78))));exH.lo.el.textContent=p>0.72?'H':'H⁺';
+        if(ancLb)ancLb.el.textContent=p>0.68?'N⁺':'N';
+        setBA(exB,p<0.56?0:ez(subP(p,0.56,0.80)));
+      }
+      setBA(nOB,p<0.50?0:ez(subP(p,0.50,0.76)));
+    };
+  }
+  anim.fn(0);syncDyn();
+}
+
+// --- REACTION SCANNER (ALL 22 HKDSE REACTIONS) ---
+const PREF=['','meth','eth','prop','but','pent','hex','hept','oct'],ALKY=['','methyl','ethyl','propyl','butyl','pentyl','hexyl','heptyl'];
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):'',subN=n=>String(n).split('').map(c=>({'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'}[c]||c)).join('');
+
+function scanRxns(){
+  const n=mol.carbons.length,grps=[],X=halX,X2=X+'₂',HX='H'+X,rohF=rohL===1?'CH₃OH':'CH₃CH₂OH',rohN=rohL===1?'methanol':'ethanol';
+  let dIdx=-1;for(let i=0;i<n-1;i++)if(mol.carbons.at(i).bondNext===2){dIdx=i;break;}
+  if(dIdx!==-1){
+    const cntH=k=>['left','top','bottom','right'].filter(d=>mol.carbons.at(k)[d]==='H').length,h1=cntH(dIdx),h2=cntH(dIdx+1),mL=h1>=h2?'H':X,mR=h1>=h2?X:'H';
+    grps.push({t:'Alkene (C=C)',r:[
+      {id:'a1',lbl:'+ H₂',nm:'Catalytic Hydrogenation',bd:'Addition',rg:'H₂(g)',cd:'Pt, Pd or Ni catalyst',bp:'None',ob:'C=C splits into C–C; two H atoms add across carbons.',tp:'add',meta:{d:dIdx,gL:'H',gR:'H',br:1},fn:s=>{s.carbons.at(dIdx).bondNext=1;}},
+      {id:'a2',lbl:`+ ${X2} (in organic solvent)`,nm:'Halogenation',bd:'Addition',rg:`${X2} (in organic solvent)`,cd:'Room temperature, in the dark',bp:'None',ob:X==='Br'?'Orange/brown Br₂ decolorizes immediately in the dark.':'Pale green Cl₂ decolorizes rapidly.',tp:'add',meta:{d:dIdx,gL:X,gR:X,br:1},fn:s=>{s.carbons.at(dIdx).bondNext=1;s.carbons.at(dIdx).bottom=X;s.carbons.at(dIdx+1).bottom=X;}},
+      {id:'a3',lbl:`+ ${HX}`,nm:'Hydrohalogenation',bd:'Addition',rg:`${HX}(g)`,cd:'Room temperature',bp:'None',ob:h1!==h2?`Markovnikov's rule: H adds to C with more H; ${X} attaches to more substituted C.`:`H and ${X} add across C=C.`,tp:'add',meta:{d:dIdx,gL:mL,gR:mR,br:1},fn:s=>{s.carbons.at(dIdx).bondNext=1;s.carbons.at(dIdx).bottom=mL;s.carbons.at(dIdx+1).bottom=mR;}},
+      {id:'a4',lbl:'+ cold dilute MnO₄⁻(aq)/H⁺(aq)',nm:'Oxidation to Diol',bd:'Oxidation',rg:'cold dilute MnO₄⁻(aq) / H⁺(aq)',cd:'Cold and dilute',bp:'None',ob:'Purple acidified KMnO₄(aq) decolorizes rapidly; forms a diol.',tp:'add',meta:{d:dIdx,gL:'OH',gR:'OH',br:0},fn:s=>{s.carbons.at(dIdx).bondNext=1;s.carbons.at(dIdx).bottom='OH';s.carbons.at(dIdx+1).bottom='OH';}}
+    ]});
+  }
+  const hSites=[];for(let i=0;i<n;i++)['left','top','bottom','right'].forEach(d=>{const v=mol.carbons.at(i)[d];if(v==='Cl'||v==='Br')hSites.push({i,d,el:v});});
+  if(hSites.length){
+    const hs=hSites.at(0);
+    grps.push({t:`Haloalkane (–${hs.el})`,r:[
+      {id:'h1',lbl:'+ OH⁻(aq), heat',nm:'Alkaline Hydrolysis / Substitution',bd:'Substitution',rg:'NaOH(aq) or KOH(aq) [OH⁻(aq)]',cd:'Heat under reflux',bp:`${hs.el}⁻(aq)`,ob:`Hydroxide ion (⁻O–H) displaces ${hs.el}⁻ ion cleanly to form an alcohol.`,tp:'sub',meta:{ci:hs.i,dir:hs.d,mode:'halo_oh',inEl:'O',ptEl:null},fn:s=>{s.carbons.at(hs.i)[hs.d]='OH';}}
+    ]});
+  }
+  const oSites=[];for(let i=0;i<n;i++)['left','top','bottom','right'].forEach(d=>{if(mol.carbons.at(i)[d]==='OH')oSites.push({i,d});});
+  if(oSites.length){
+    const os=oSites.at(0),i=os.i,c=mol.carbons.at(i),cntO=['left','top','bottom','right'].filter(d=>c[d]==='OH').length,isTerm=(n===1||i===0||i===n-1),is1=isTerm&&cntO===1&&!c.acyl&&c.top!=='=O',is2=!isTerm&&cntO===1&&!c.acyl&&c.top!=='=O';
+    const ar=[
+      {id:'o1',lbl:`+ ${HX}`,nm:'Substitution with HX',bd:'Substitution',rg:HX,cd:'Heat / room temperature',bp:'H₂O',ob:`${X} replaces –OH group to form haloalkane + H₂O.`,tp:'sub',meta:{ci:i,dir:os.d,mode:'hx',inEl:X,ptEl:'H'},fn:s=>{s.carbons.at(i)[os.d]=X;}},
+      {id:'o2',lbl:'+ PCl₃, heat under reflux',nm:'Chlorination with PCl₃',bd:'Substitution',rg:'PCl₃',cd:'Heat under reflux',bp:'H₃PO₃',ob:'3 ROH + PCl₃ → 3 RCl + H₃PO₃.',tp:'sub',meta:{ci:i,dir:os.d,mode:'pcl3',inEl:'Cl',ptEl:null},fn:s=>{s.carbons.at(i)[os.d]='Cl';}}
+    ];
+    if(n>=2){
+      const bi=(i<n-1&&mol.carbons.at(i).bondNext===1)?i:((i>0&&mol.carbons.at(i-1).bondNext===1)?i-1:-1);
+      if(bi!==-1){const ai=bi===i?i+1:i-1,ac=mol.carbons.at(ai);if(['left','top','bottom','right'].some(d=>ac[d]==='H')&&!ac.acyl&&ac.top!=='=O')ar.push({id:'o3',lbl:'conc. H₂SO₄, heat (or Al₂O₃, Δ)',nm:'Dehydration (Elimination)',bd:'Dehydration',rg:'Excess conc. H₂SO₄ (or Al₂O₃)',cd:'Heat (Δ)',bp:'H₂O',ob:'–OH and adjacent –H eliminate as H₂O to form C=C.',tp:'elim',meta:{ci:i,dir:os.d,ai,bi},fn:s=>{s.carbons.at(i)[os.d]='H';s.carbons.at(bi).bondNext=2;}});}
+    }
+    if(is1){
+      ar.push({id:'o4',lbl:'+ Cr₂O₇²⁻(aq)/H⁺(aq), heat (distil → Aldehyde)',nm:'Partial Oxidation of 1° Alcohol',bd:'Oxidation',rg:'Acidified K₂Cr₂O₇(aq)',cd:'Heat with distillation',bp:'H₂O',ob:'Orange Cr₂O₇²⁻ turns green Cr³⁺; forms aldehyde.',tp:'alc_ox',meta:{ci:i,dir:os.d,mode:'ald'},fn:s=>{s.carbons.at(i)[os.d]='H';s.carbons.at(i).top='=O';s.carbons.at(i).bottom=null;}});
+      ar.push({id:'o5',lbl:'+ Cr₂O₇²⁻(aq)/H⁺(aq), reflux (→ Acid)',nm:'Complete Oxidation of 1° Alcohol',bd:'Oxidation',rg:'Excess acidified K₂Cr₂O₇(aq)',cd:'Heat under reflux',bp:'H₂O',ob:'Orange Cr₂O₇²⁻ turns green Cr³⁺; oxidized via aldehyde to carboxylic acid.',dur:6.0,tp:'alc_ox',meta:{ci:i,dir:os.d,mode:'acid'},fn:s=>{if(i===0&&s.carbons.length>1&&!s.carbons.at(s.carbons.length-1).acyl){s.carbons.at(0)[os.d]='H';revState(s);}s.carbons.at(s.carbons.length-1).acyl='COOH';}});
+    }else if(is2){
+      ar.push({id:'o6',lbl:'+ Cr₂O₇²⁻(aq)/H⁺(aq), heat (→ Ketone)',nm:'Oxidation of 2° Alcohol',bd:'Oxidation',rg:'Acidified K₂Cr₂O₇(aq)',cd:'Heat under reflux',bp:'H₂O',ob:'Orange Cr₂O₇²⁻ turns green Cr³⁺; oxidized to ketone.',tp:'alc_ox',meta:{ci:i,dir:os.d,mode:'ket'},fn:s=>{s.carbons.at(i).top='=O';s.carbons.at(i).bottom=null;}});
+    }
+    grps.push({t:is1?'1° Alcohol (–CH₂OH)':(is2?'2° Alcohol (–CH(OH)–)':'Alcohol (–OH)'),r:ar});
+  }
+  for(let i=0;i<n;i++){
+    const c=mol.carbons.at(i);
+    if(!c.acyl&&c.top==='=O'){
+      const isA=(i===0||i===n-1);
+      if(isA)grps.push({t:'Aldehyde (–CHO)',r:[
+        {id:'c1',lbl:'+ Cr₂O₇²⁻(aq)/H⁺(aq), heat',nm:'Oxidation of Aldehyde',bd:'Oxidation',rg:'Acidified K₂Cr₂O₇(aq)',cd:'Heat under reflux',bp:'None',ob:'Orange Cr₂O₇²⁻ turns green Cr³⁺; forms carboxylic acid.',tp:'ald_ox',meta:{ci:i},fn:s=>{if(i===0&&s.carbons.length>1){s.carbons.at(0).top='H';revState(s);}s.carbons.at(s.carbons.length-1).acyl='COOH';}},
+        {id:'c2',lbl:'1. LiAlH₄, dry ether  2. H⁺(aq)',nm:'Reduction with LiAlH₄',bd:'Reduction',rg:'1. LiAlH₄, dry ether  2. H⁺(aq)',cd:'Dry ether, then dilute acid',bp:'None',ob:'Reduced to primary (1°) alcohol.',tp:'red',meta:{ci:i,tag:'LiAlH₄'},fn:s=>{s.carbons.at(i).top='OH';s.carbons.at(i).bottom='H';}},
+        {id:'c3',lbl:'+ NaBH₄(aq)',nm:'Reduction with NaBH₄',bd:'Reduction',rg:'NaBH₄(aq)',cd:'Aqueous solution',bp:'None',ob:'Reduced to primary (1°) alcohol.',tp:'red',meta:{ci:i,tag:'NaBH₄(aq)'},fn:s=>{s.carbons.at(i).top='OH';s.carbons.at(i).bottom='H';}}
+      ]});
+      else grps.push({t:'Ketone (R–CO–R\')',r:[
+        {id:'k1',lbl:'1. LiAlH₄, dry ether  2. H⁺(aq)',nm:'Reduction of Ketone (LiAlH₄)',bd:'Reduction',rg:'1. LiAlH₄, dry ether  2. H⁺(aq)',cd:'Dry ether, then dilute acid',bp:'None',ob:'Reduced to secondary (2°) alcohol.',tp:'red',meta:{ci:i,tag:'LiAlH₄'},fn:s=>{s.carbons.at(i).top='OH';s.carbons.at(i).bottom='H';}},
+        {id:'k2',lbl:'+ NaBH₄(aq)',nm:'Reduction of Ketone (NaBH₄)',bd:'Reduction',rg:'NaBH₄(aq)',cd:'Aqueous solution',bp:'None',ob:'Reduced to secondary (2°) alcohol.',tp:'red',meta:{ci:i,tag:'NaBH₄(aq)'},fn:s=>{s.carbons.at(i).top='OH';s.carbons.at(i).bottom='H';}}
+      ]});
+      break;
+    }
+  }
+  const lc=mol.carbons.at(n-1);
+  if(lc.acyl==='COOH'){
+    const maxR=Math.max(1,Math.min(rohL,8-n));
+    grps.push({t:'Carboxylic Acid (–COOH)',r:[
+      {id:'ac1',lbl:'+ NaOH(aq)',nm:'Neutralization',bd:'Neutralization',rg:'NaOH(aq)',cd:'Room temperature',bp:'H₂O(l)',ob:'⁻O–H removes H⁺ to form sodium carboxylate salt (–COO⁻Na⁺) + H₂O.',tp:'neut',meta:{},fn:s=>{s.carbons.at(s.carbons.length-1).acyl='COONa';}},
+      {id:'ac2',lbl:'1. LiAlH₄, dry ether  2. H⁺(aq)',nm:'Reduction of Carboxylic Acid',bd:'Reduction',rg:'1. LiAlH₄, dry ether  2. H⁺(aq)',cd:'Dry ether, then H⁺(aq) [NaBH₄ CANNOT reduce –COOH]',bp:'H₂O',ob:'Reduced to primary (1°) alcohol.',dur:5.5,tp:'acid_red',meta:{},fn:s=>{const x=s.carbons.at(s.carbons.length-1);x.acyl=null;x.top='H';x.bottom='H';x.right='OH';}},
+      {id:'ac3',lbl:`+ ${rohF}, conc. H₂SO₄, heat (⇌)`,nm:'Esterification (Reversible)',bd:'Esterification',rg:`${rohF} (${rohN})`,cd:'conc. H₂SO₄, heat under reflux (⇌)',bp:'H₂O',ob:'Sweet fruity smell! Acid loses –OH (pink) & alcohol loses –H (blue).',dur:5.4,tp:'ester',meta:{rLen:maxR},fn:s=>{s.carbons.at(s.carbons.length-1).acyl='ESTER';s.rPrimeLen=Math.max(1,Math.min(rohL,8-s.carbons.length));}},
+      {id:'ac4',lbl:'1. PCl₃   2. NH₃',nm:'Amide Formation (via Acyl Chloride)',bd:'Amide',rg:'Step 1: PCl₃ → Step 2: NH₃',cd:'Anhydrous (via R–COCl)',bp:'HCl (+ H₃PO₃)',ob:'R–COOH → R–COCl → R–CONH₂ + HCl.',dur:6.2,tp:'amide_f',meta:{rt:'pcl3'},fn:s=>{s.carbons.at(s.carbons.length-1).acyl='AMIDE';s.rPrimeLen=0;}},
+      {id:'ac5',lbl:'+ NH₃, then heat',nm:'Amide Formation (via Ammonium Salt)',bd:'Amide',rg:'NH₃, followed by strong heat',cd:'Strong heat (via R–COO⁻NH₄⁺)',bp:'H₂O',ob:'R–COOH + NH₃ → R–COO⁻NH₄⁺ → R–CONH₂ + H₂O.',dur:6.2,tp:'amide_f',meta:{rt:'nh3'},fn:s=>{s.carbons.at(s.carbons.length-1).acyl='AMIDE';s.rPrimeLen=0;}}
+    ]});
+  }
+  if(lc.acyl==='COO_MINUS'||lc.acyl==='COONa'){
+    grps.push({t:'Carboxylate Ion / Salt (–COO⁻)',r:[
+      {id:'ad1',lbl:'+ H⁺(aq)',nm:'Acidification of Carboxylate Ion',bd:'Acidify',rg:'Dilute HCl(aq) or H₂SO₄(aq)',cd:'Room temperature',bp:lc.acyl==='COONa'?'Na⁺(aq)':'None',ob:'R–COO⁻ + H⁺(aq) → R–COOH.',tp:'acidify',meta:{},fn:s=>{s.carbons.at(s.carbons.length-1).acyl='COOH';}}
+    ]});
+  }
+  if(lc.acyl==='ESTER'){
+    const rL=mol.rPrimeLen||1,alcN=PREF.at(rL)+'anol';
+    grps.push({t:'Ester (R–COO–R\')',r:[
+      {id:'es1',lbl:'+ H₂O / H⁺(aq), heat (⇌)',nm:'Acid Hydrolysis of Ester',bd:'Hydrolysis',rg:'Dilute H₂SO₄(aq) or HCl(aq)',cd:'Heat under reflux (reversible ⇌)',bp:cap(alcN),ob:`Left H–O joins C=O (→ R–COOH); right H joins –OR' (→ ${alcN}).`,dur:5.4,tp:'hyd',meta:{sc:'ester',med:'acid'},fn:s=>{s.carbons.at(s.carbons.length-1).acyl='COOH';s.rPrimeLen=0;}},
+      {id:'es2',lbl:'+ OH⁻(aq), heat (Saponification)',nm:'Alkaline Hydrolysis of Ester',bd:'Hydrolysis',rg:'NaOH(aq) or KOH(aq)',cd:'Heat under reflux (irreversible →)',bp:cap(alcN),ob:`Forms carboxylate ion (R–COO⁻) + ${alcN}. Add H⁺(aq) next to get R–COOH!`,dur:5.2,tp:'hyd',meta:{sc:'ester',med:'alk'},fn:s=>{s.carbons.at(s.carbons.length-1).acyl='COO_MINUS';s.rPrimeLen=0;}}
+    ]});
+  }
+  if(lc.acyl==='AMIDE'||lc.acyl==='NAMIDE'){
+    const sub=lc.acyl==='NAMIDE',rL=mol.rPrimeLen||1,ak=ALKY.at(rL)||'alkyl';
+    grps.push({t:sub?'N-Substituted Amide (R–CONHR\')':'Unsubstituted Amide (R–CONH₂)',r:[
+      {id:'am1',lbl:'+ H₂O / H⁺(aq), heat',nm:'Acid Hydrolysis of Amide',bd:'Hydrolysis',rg:'Dilute HCl(aq) or H₂SO₄(aq)',cd:'Heat under reflux',bp:sub?`${cap(ak)}ammonium ion (${ak}NH₃⁺)`:'NH₄⁺',ob:`Left H–O of H₂O forms R–COOH; right H + H⁺ form ${sub?ak+'NH₃⁺':'NH₄⁺ (no NH₃ gas)'}.`,dur:5.5,tp:'hyd',meta:{sc:sub?'namide':'amide',med:'acid'},fn:s=>{s.carbons.at(s.carbons.length-1).acyl='COOH';s.rPrimeLen=0;}},
+      {id:'am2',lbl:'+ OH⁻(aq), heat',nm:'Alkaline Hydrolysis of Amide',bd:'Hydrolysis',rg:'NaOH(aq) [OH⁻(aq)]',cd:'Heat under reflux',bp:sub?`${cap(ak)}amine (${ak}NH₂)`:'NH₃(g)',ob:sub?`Forms R–COO⁻ + ${ak}amine.`:'Forms R–COO⁻ + pungent NH₃(g) (turns moist red litmus blue!).',dur:5.2,tp:'hyd',meta:{sc:sub?'namide':'amide',med:'alk'},fn:s=>{s.carbons.at(s.carbons.length-1).acyl='COO_MINUS';s.rPrimeLen=0;}}
+    ]});
+  }
+  const hasCH=mol.carbons.some(c=>!c.acyl&&['left','top','bottom','right'].some(d=>c[d]==='H'));
+  if(!grps.length&&hasCH){
+    const li=n-1,tc=mol.carbons.at(li),sl=tc.right==='H'?'right':(tc.top==='H'?'top':'left');
+    grps.push({t:'Alkane (Saturated C–H)',r:[
+      {id:'ak1',lbl:`+ ${X2} (UV light, light or heat)`,nm:'Free Radical Substitution',bd:'Substitution',rg:`${X2}`,cd:'UV light, sunlight or heat',bp:HX,ob:`${X2} decolorizes slowly under UV light; misty fumes of ${HX} formed.`,tp:'sub',meta:{ci:li,dir:sl,mode:'uv',inEl:X,ptEl:X},fn:s=>{s.carbons.at(li)[sl]=X;}}
+    ]});
+  }
+  rxnGroups=grps;document.getElementById('rxn-cnt').textContent=grps.reduce((a,g)=>a+g.r.length,0);
+  const rc=document.getElementById('rxn-container');rc.innerHTML='';
+  grps.forEach(g=>{
+    const blk=document.createElement('div');blk.className='rxn-blk';
+    blk.innerHTML=`<div class="rxn-hdr"><span>${g.t}</span><span>${g.r.length} rxn</span></div>`;
+    const lst=document.createElement('div');lst.className='rxn-list';
+    g.r.forEach(rx=>{
+      const b=document.createElement('button');b.className='rxn-btn'+(actRxn&&actRxn.id===rx.id?' active':'');
+      b.innerHTML=`<div class="rxn-top"><span class="rxn-pill">${rx.lbl}</span><div style="display:flex;gap:4px;"><span class="tag-3d">🎬 3D</span><span class="tag-tp">${rx.bd}</span></div></div><div style="font-size:10.5px;color:#94a3b8;">${rx.nm}</div>`;
+      b.onclick=()=>selectRxn(rx,b,false);lst.appendChild(b);
+    });
+    blk.appendChild(lst);rc.appendChild(blk);
+  });
+}
+
+function revState(st){
+  const o=st.carbons,n=o.length,rv=[];
+  for(let i=n-1;i>=0;i--){const c=o.at(i);rv.push({top:c.top,bottom:c.bottom,left:i===n-1?c.right:null,right:i===0?c.left:null,bondNext:i>0?o.at(i-1).bondNext:1,acyl:null});}
+  st.carbons=rv;
+}
+
+function selectRxn(rx,btn,isRep){
+  if(anim.act&&!anim.done&&!isRep){stopAnim(true);render3D(false);}
+  actRxn=rx;document.querySelectorAll('.rxn-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');
+  const rCond=getCond(),snap=clone(mol),tmp=clone(mol);rx.fn(tmp);
+  const sv=clone(mol);mol=tmp;normalize();const pCond=getCond(),pNm=getName();mol=sv;
+  document.getElementById('e-title').textContent=rx.nm;document.getElementById('e-reag').textContent=rx.rg;
+  document.getElementById('e-cond').textContent=rx.cd;document.getElementById('e-prod').textContent=rx.bp!=='None'?`${pNm} + ${rx.bp}`:pNm;
+  document.getElementById('e-obs').textContent=rx.ob;
+  const ar=rx.nm.includes('Reversible')?'⇌':'→',bpE=rx.bp!=='None'?` + ${rx.bp.split(' ').at(0)}`:'';
+  document.getElementById('e-eq').textContent=`${rCond} + ${rx.lbl.replace(/^\+\s*/,'')} ${ar} ${pCond}${bpE}`;
+  document.getElementById('ecard').classList.add('vis');
+  startAnim(rx,snap);
+}
+
+function commitNow(){
+  if(!actRxn)return;const rx=actRxn,base=anim.act&&anim.pre?clone(anim.pre):clone(mol);
+  stopAnim(false);mol=clone(base);const oldN=getName();
+  hist.push(clone(base));if(hist.length>15)hist.shift();document.getElementById('btn-undo').style.display='inline-flex';
+  rx.fn(mol);anim.done=true;closeCardUI();render3D(true);
+  const newN=document.getElementById('m-name').textContent;steps.push(`${oldN} (${rx.lbl}) → <b>${newN}</b>`);updHist();
+  toast(`Reaction Complete: ${newN}`);
+}
+function undoMol(){stopAnim(true);if(!hist.length)return;mol=hist.pop();steps.pop();document.getElementById('btn-undo').style.display=hist.length?'inline-flex':'none';updHist();closeCardUI();render3D(true);toast('Reverted step');}
+function updHist(){const s=document.getElementById('hist-sec'),l=document.getElementById('hist-log');s.style.display=steps.length?'block':'none';l.innerHTML=steps.map((x,i)=>`<div><b>${i+1}.</b> ${x}</div>`).join('');}
+function cancelCard(){if(anim.act&&!anim.done){stopAnim(true);render3D(true);}closeCardUI();}
+function closeCardUI(){actRxn=null;document.getElementById('ecard').classList.remove('vis');document.querySelectorAll('.rxn-btn').forEach(b=>b.classList.remove('active'));hideFx();}
+
+function setAppMode(m){
+  if(anim.act&&!anim.done){stopAnim(true);render3D(true);}
+  appMode=m;document.getElementById('panel-build').style.display=m==='build'?'block':'none';document.getElementById('panel-react').style.display=m==='react'?'block':'none';
+  document.getElementById('tab-build').className='m-btn'+(m==='build'?' act-b':'');document.getElementById('tab-react').className='m-btn'+(m==='react'?' act-r':'');
+  if(m==='build')closeCardUI();else{scanRxns();document.getElementById('inst-txt').innerHTML='<b>Reaction Mode</b> — Click any reaction button on the left to play its smooth 3D animation!';}
+}
+function setHal(x){if(anim.act&&!anim.done){stopAnim(true);render3D(false);}halX=x;document.getElementById('hal-cl').classList.toggle('active',x==='Cl');document.getElementById('hal-br').classList.toggle('active',x==='Br');closeCardUI();scanRxns();}
+function setROH(l){if(anim.act&&!anim.done){stopAnim(true);render3D(false);}rohL=l;document.getElementById('roh-1').classList.toggle('active',l===1);document.getElementById('roh-2').classList.toggle('active',l===2);closeCardUI();scanRxns();}
+
+// --- BUILDER CLICK & INSPECTOR ---
+function onAtomClick(a){
+  if(appMode!=='build'){toast('Switch to "1. Build Molecule" tab to edit atoms.');return;}
+  const n=mol.carbons.length,i=a.cIndex;
+  if(curTool==='extend_c'){
+    if(totalC()>=8){toast('Maximum 8 Carbons reached!');return;}
+    if(i===0&&(a.slotDir==='left'||a.role==='main_C')){mol.carbons.unshift({top:'H',bottom:'H',left:'H',right:null,bondNext:1,acyl:null});render3D(true);return;}
+    if(i===n-1){if(mol.carbons.at(n-1).acyl){toast('Extend from left end or restore –H on acyl group first.');return;}mol.carbons.at(n-1).right=null;mol.carbons.push({top:'H',bottom:'H',left:null,right:'H',bondNext:1,acyl:null});render3D(true);return;}
+    toast('Click the LEFT or RIGHT terminal H / C atom to extend straight chain!');return;
+  }
+  if(curTool==='trim_c'){if(n<=1)return;if(i===0){mol.carbons.shift();render3D(true);}else if(i===n-1||(a.role&&a.role.startsWith('rprime'))){mol.carbons.pop();mol.rPrimeLen=0;render3D(true);}return;}
+  if(curTool==='alkene'){
+    if(n<2||i===undefined)return;const ti=i<n-1?i:i-1,c1=mol.carbons.at(ti),c2=mol.carbons.at(ti+1);
+    if((ti>0&&mol.carbons.at(ti-1).bondNext===2)||(ti+1<n-1&&mol.carbons.at(ti+1).bondNext===2)||c1.top==='=O'||c2.top==='=O'||c1.acyl||c2.acyl){toast('Invalid valence for C=C here.');return;}
+    c1.bondNext=2;render3D(false);return;
+  }
+  if(curTool==='single_c'){if(i===undefined)return;if(i<n-1&&mol.carbons.at(i).bondNext===2)mol.carbons.at(i).bondNext=1;else if(i>0&&mol.carbons.at(i-1).bondNext===2)mol.carbons.at(i-1).bondNext=1;render3D(false);return;}
+  if(['oh','cl','br'].includes(curTool)){
+    if(i===undefined)return;const g={oh:'OH',cl:'Cl',br:'Br'}[curTool],c=mol.carbons.at(i);if(c.acyl||c.top==='=O'){toast('Restore –H on carbonyl first.');return;}
+    if(a.slotDir&&['top','bottom','left','right'].includes(a.slotDir))c[a.slotDir]=g;else c.top=g;render3D(false);return;
+  }
+  if(curTool==='carbonyl'){if(i===undefined)return;const c=mol.carbons.at(i);if((i>0&&mol.carbons.at(i-1).bondNext===2)||(i<n-1&&c.bondNext===2))return;c.acyl=null;mol.rPrimeLen=0;c.top='=O';c.bottom=null;render3D(false);return;}
+  if(['cooh','ester','amide','namide'].includes(curTool)){
+    let ti=(i===undefined&&a.role&&a.role.startsWith('rprime'))?n-1:i;if(ti!==0&&ti!==n-1){toast('Must be placed on a TERMINAL Carbon!');return;}
+    if(ti===0&&n>1){if(!mol.carbons.at(n-1).acyl){revState(mol);ti=n-1;}else return;}
+    if(n>1&&mol.carbons.at(n-2).bondNext===2)mol.carbons.at(n-2).bondNext=1;
+    const lc=mol.carbons.at(n-1);
+    if(curTool==='cooh'){lc.acyl='COOH';mol.rPrimeLen=0;}else if(curTool==='amide'){lc.acyl='AMIDE';mol.rPrimeLen=0;}
+    else{const al=Math.min(selR,8-n);if(al<1){toast('Shorten main chain first (Max C8).');return;}mol.rPrimeLen=al;lc.acyl=curTool==='ester'?'ESTER':'NAMIDE';}
+    render3D(true);return;
+  }
+  if(curTool==='reset_h'){
+    if((a.role&&a.role.startsWith('rprime'))||(i===n-1&&mol.carbons.at(n-1).acyl)){const lc=mol.carbons.at(n-1);lc.acyl=null;lc.top='H';lc.bottom='H';lc.right='H';mol.rPrimeLen=0;render3D(true);return;}
+    if(i!==undefined){const c=mol.carbons.at(i);c.acyl=null;if(a.slotDir&&c[a.slotDir]&&c[a.slotDir]!=='=O')c[a.slotDir]='H';else{c.top='H';c.bottom='H';if(i===0)c.left='H';if(i===n-1)c.right='H';}render3D(false);}
+  }
+}
+
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let pDown={x:0,y:0};
+function updPtr(e){const r=renderer.domElement.getBoundingClientRect(),cx=e.touches?e.touches.at(0).clientX:e.clientX,cy=e.touches?e.touches.at(0).clientY:e.clientY;ptr.x=((cx-r.left)/r.width)*2-1;ptr.y=-((cy-r.top)/r.height)*2+1;}
+renderer.domElement.addEventListener('pointerdown',e=>{pDown={x:e.clientX,y:e.clientY};});
+renderer.domElement.addEventListener('pointermove',e=>{
+  if(appMode!=='build'){hovHalo.visible=false;return;}updPtr(e);ray.setFromCamera(ptr,camera);const h=ray.intersectObjects(aMeshes);
+  if(h.length){const m=h.at(0).object,s=SPECS[m.userData.atom.element]||SPECS.C;hovHalo.position.copy(m.position);hovHalo.scale.setScalar(s.r*1.32);hovHalo.visible=true;renderer.domElement.style.cursor='pointer';}
+  else{hovHalo.visible=false;renderer.domElement.style.cursor='grab';}
+});
+renderer.domElement.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-pDown.x,e.clientY-pDown.y)>6)return;updPtr(e);ray.setFromCamera(ptr,camera);const h=ray.intersectObjects(aMeshes);if(h.length)onAtomClick(h.at(0).object.userData.atom);});
+
+function getCond(){
+  const n=mol.carbons.length,sg=[];
+  for(let i=0;i<n;i++){
+    const c=mol.carbons.at(i);
+    if(c.acyl){const p=i===0?'H':'',r=mol.rPrimeLen||1,rs=r===1?'CH₃':(r===2?'CH₂CH₃':'CH₂'.repeat(r-1)+'CH₃');sg.push(p+(c.acyl==='COOH'?'COOH':c.acyl==='COONa'?'COONa':c.acyl==='COO_MINUS'?'COO⁻':c.acyl==='AMIDE'?'CONH₂':c.acyl==='ESTER'?'COO'+rs:'CONH'+rs));continue;}
+    if(c.top==='=O'){sg.push(n===1?'HCHO':(i===0?'OHC':(i===n-1?'CHO':'CO')));continue;}
+    let hc=0;const sb=[];['left','top','bottom','right'].forEach(d=>{if(c[d]==='H')hc++;else if(c[d])sb.push(c[d]);});
+    let u='C'+(hc>0?'H'+(hc>1?subN(hc):''):'');sb.forEach(s=>{u+=(n===1||(i===n-1&&sb.length===1))?s:`(${s})`;});sg.push(u);
+  }
+  let res='';for(let i=0;i<sg.length;i++){res+=sg.at(i);if(i<n-1&&mol.carbons.at(i).bondNext===2)res+='=';}return res;
+}
+
+function scanInfo(){
+  const n=mol.carbons.length,sr=new Set();let hd=false,di=-1,dc=0,oc=0,oi=-1,hc=0,ac=0,kc=0;const lc=mol.carbons.at(n-1);
+  for(let i=0;i<n;i++){
+    const c=mol.carbons.at(i);if(i<n-1&&c.bondNext===2){hd=true;di=i;dc++;}
+    ['left','top','bottom','right'].forEach(d=>{if(c[d]==='OH'){oc++;oi=i;}if(c[d]==='Cl'||c[d]==='Br')hc++;});
+    if(!c.acyl&&c.top==='=O'){if(i===0||i===n-1)ac++;else kc++;}
+  }
+  if(lc.acyl==='COOH')sr.add('Carboxylic acid');if(lc.acyl==='COONa')sr.add('Carboxylate salt');if(lc.acyl==='COO_MINUS')sr.add('Carboxylate ion');
+  if(lc.acyl==='ESTER')sr.add('Ester');if(lc.acyl==='AMIDE')sr.add('Unsubstituted amide');if(lc.acyl==='NAMIDE')sr.add('N-Substituted amide');
+  if(ac>0)sr.add('Aldehyde');if(kc>0)sr.add('Ketone');
+  if(oc>0){const p1=(n===1)||((oi===0||oi===n-1)&&['left','top','bottom','right'].filter(d=>mol.carbons.at(oi)[d]==='OH').length===1);sr.add(oc>1?'Diol':(p1?'1° Alcohol':'2° Alcohol'));}
+  if(hc>0)sr.add(hc>1?'Dihaloalkane':'Haloalkane');if(hd)sr.add('Alkene');if(!sr.size)sr.add('Alkane');
+  return{sr,hd,di,dc,oc,oi,hc,ac,kc,acyl:lc.acyl};
+}
+
+function getName(){
+  const n=mol.carbons.length,inf=scanInfo(),rt=PREF.at(n)||`C${n}`;
+  if(!inf.hd&&!inf.oc&&!inf.hc&&!inf.ac&&!inf.kc){
+    if(!inf.acyl)return cap(rt+'ane');if(inf.acyl==='COOH')return cap(rt+'anoic acid');if(inf.acyl==='COONa')return `Sodium ${rt}anoate`;
+    if(inf.acyl==='COO_MINUS')return cap(`${rt}anoate ion`);if(inf.acyl==='AMIDE')return cap(rt+'anamide');
+    const ak=ALKY.at(mol.rPrimeLen||1)||'alkyl';return inf.acyl==='ESTER'?cap(`${ak} ${rt}anoate`):`N-${cap(ak)}${rt}anamide`;
+  }
+  if(!inf.acyl&&!inf.hd&&!inf.oc&&!inf.hc){if(inf.ac===1&&!inf.kc)return cap(rt+'anal');if(inf.kc===1&&!inf.ac){const ki=mol.carbons.findIndex(c=>c.top==='=O'),p=Math.min(ki+1,n-ki);return n<=4?cap(rt+'anone'):cap(`${rt}an-${p}-one`);}}
+  if(!inf.acyl&&inf.dc===1&&!inf.oc&&!inf.hc&&!inf.ac&&!inf.kc)return n<=3?cap(rt+'ene'):cap(`${rt}-${Math.min(inf.di+1,n-1-inf.di)}-ene`);
+  if(!inf.acyl&&!inf.hd&&inf.oc===1&&!inf.hc&&!inf.ac&&!inf.kc)return n<=2?cap(rt+'anol'):cap(`${rt}an-${Math.min(inf.oi+1,n-inf.oi)}-ol`);
+  if(!inf.acyl&&!inf.hd&&inf.oc===2&&!inf.hc){const ps=[];mol.carbons.forEach((c,i)=>['left','top','bottom','right'].forEach(d=>{if(c[d]==='OH')ps.push(i+1);}));const rv=ps.map(p=>n+1-p).reverse();return cap(`${rt}ane-${(rv.at(0)<ps.at(0)?rv:ps).join(',')}-diol`);}
+  if(!inf.acyl&&!inf.hd&&!inf.oc&&inf.hc===1&&!inf.ac&&!inf.kc){let ht='',hi=0;mol.carbons.forEach((c,i)=>['left','top','bottom','right'].forEach(d=>{if(c[d]==='Cl'||c[d]==='Br'){ht=c[d]==='Cl'?'chloro':'bromo';hi=i;}}));return n<=2?cap(`${ht}${rt}ane`):`${Math.min(hi+1,n-hi)}-${cap(ht)}${rt}ane`;}
+  if(!inf.acyl&&!inf.hd&&!inf.oc&&inf.hc===2){const cp=[],bp=[];mol.carbons.forEach((c,i)=>['left','top','bottom','right'].forEach(d=>{if(c[d]==='Cl')cp.push(i+1);if(c[d]==='Br')bp.push(i+1);}));if(cp.length===2){const r=cp.map(p=>n+1-p).reverse();return `${(r.at(0)<cp.at(0)?r:cp).join(',')}-Dichloro${rt}ane`;}if(bp.length===2){const r=bp.map(p=>n+1-p).reverse();return `${(r.at(0)<bp.at(0)?r:bp).join(',')}-Dibromo${rt}ane`;}}
+  return `Substituted C${totalC()} Compound`;
+}
+
+function updateInfo(){
+  const cnt={C:0,H:0,O:0,N:0,Cl:0,Br:0,Na:0};graph.atoms.forEach(a=>{cnt[a.element]=(cnt[a.element]||0)+1;});
+  let fm=`C${cnt.C>1?subN(cnt.C):''}`+(cnt.H>0?`H${cnt.H>1?subN(cnt.H):''}`:'');
+  ['Br','Cl','N','O','Na'].forEach(e=>{if(cnt[e]>0)fm+=`${e}${cnt[e]>1?subN(cnt[e]):''}`;});
+  if(mol.carbons.at(mol.carbons.length-1).acyl==='COO_MINUS')fm+='⁻';
+  document.getElementById('m-form').textContent=fm;document.getElementById('m-cond').textContent=getCond();document.getElementById('m-name').textContent=getName();
+  const inf=scanInfo(),tg=document.getElementById('fg-tags');tg.innerHTML='';inf.sr.forEach(s=>{const sp=document.createElement('span');sp.className='ftag';sp.textContent=s;tg.appendChild(sp);});
+  const tc=totalC();document.getElementById('c-cnt').textContent=`${tc} / 8`;
+  const mt=document.getElementById('c-meter');mt.innerHTML='';for(let k=1;k<=8;k++){const d=document.createElement('div');d.className='cpip'+(k<=tc?' fill':'')+(tc===8&&k<=tc?' max':'');mt.appendChild(d);}
+}
+
+const mkAlk=l=>{const a=[];for(let i=0;i<l;i++)a.push({top:'H',bottom:'H',left:i===0?'H':null,right:i===l-1?'H':null,bondNext:1,acyl:null});return a;};
+function loadPreset(nm){
+  stopAnim(false);closeCardUI();hist=[];steps=[];lastSnap=null;document.getElementById('btn-undo').style.display='none';document.getElementById('btn-replay-last').style.display='none';updHist();
+  mol.rPrimeLen=0;
+  if(nm==='methane')mol.carbons=mkAlk(1);
+  else if(nm==='but1ene'){mol.carbons=mkAlk(4);mol.carbons.at(0).bondNext=2;}
+  else if(nm==='but2ene'){mol.carbons=mkAlk(4);mol.carbons.at(1).bondNext=2;}
+  else if(nm==='1chloropropane'){mol.carbons=mkAlk(3);mol.carbons.at(2).right='Cl';}
+  else if(nm==='propan1ol'){mol.carbons=mkAlk(3);mol.carbons.at(2).right='OH';}
+  else if(nm==='propan2ol'){mol.carbons=mkAlk(3);mol.carbons.at(1).top='OH';}
+  else if(nm==='propanal'){mol.carbons=mkAlk(3);mol.carbons.at(2).top='=O';}
+  else if(nm==='propanone'){mol.carbons=mkAlk(3);mol.carbons.at(1).top='=O';}
+  else if(nm==='propanoic'){mol.carbons=mkAlk(3);mol.carbons.at(2).acyl='COOH';}
+  else if(nm==='ethylethanoate'){mol.carbons=mkAlk(2);mol.carbons.at(1).acyl='ESTER';mol.rPrimeLen=2;}
+  else if(nm==='ethanamide'){mol.carbons=mkAlk(2);mol.carbons.at(1).acyl='AMIDE';}
+  else if(nm==='nmethylethanamide'){mol.carbons=mkAlk(2);mol.carbons.at(1).acyl='NAMIDE';mol.rPrimeLen=1;}
+  render3D(true);
+}
+
+const tv=new THREE.Vector3();
+function projList(lst,w,h){
+  lst.forEach(it=>{
+    const m=it.m;if(!showLbl||!m.visible||(m.material&&m.material.opacity<0.15)){it.el.style.display='none';return;}
+    m.getWorldPosition(tv);tv.project(camera);if(tv.z>1){it.el.style.display='none';return;}
+    it.el.style.display='block';it.el.style.opacity=m.material?String(m.material.opacity):'1';
+    it.el.style.left=`${(tv.x*0.5+0.5)*w}px`;it.el.style.top=`${(-tv.y*0.5+0.5)*h}px`;
+  });
+}
+let lastT=performance.now();
+function loop(now){
+  requestAnimationFrame(loop);const dt=Math.min(0.08,Math.max(0.001,(now-lastT)/1000));lastT=now;
+  if(anim.act&&anim.play&&anim.fn){
+    if(anim.p<1){
+      anim.p=cl01(anim.p+(dt*anim.spd)/anim.dur);anim.fn(anim.p);syncDyn();
+      document.getElementById('slider').value=Math.round(anim.p*1000);document.getElementById('pct-txt').textContent=`${Math.round(anim.p*100)}%`;
+      if(anim.p>=1){anim.hold=0;document.getElementById('btn-pp').textContent='▶ Play';}
+    }else{anim.hold+=dt;if(anim.hold>=0.85)commitNow();}
+  }
+  controls.update();renderer.render(scene,camera);
+  projList(lbls,box.clientWidth,box.clientHeight);projList(animLbls,box.clientWidth,box.clientHeight);
+}
+window.addEventListener('resize',()=>{camera.aspect=box.clientWidth/box.clientHeight;camera.updateProjectionMatrix();renderer.setSize(box.clientWidth,box.clientHeight);});
+
+initUI();loadPreset('nmethylethanamide');loop(performance.now());
+</script>
+</body>
+</html>
